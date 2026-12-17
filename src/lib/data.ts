@@ -67,28 +67,28 @@ export const specializations = [
     name: 'Autorijles in de schakelauto',
     image: '/spec-schakelauto.webp',
     imageAlt: 'Schakelpook en pedalen van een moderne lesauto met koppelingspedaal',
-    desc: 'Je rijbewijs B halen in een moderne schakelauto, zodat je na je examen in elke auto kunt rijden. Ik leer je de koppeling en het schakelen stap voor stap aan, in jouw tempo.',
+    desc: 'Je rijbewijs B halen in een moderne schakelauto, in jouw tempo.',
   },
   {
     slug: '2todrive-rijlessen',
     name: '2toDrive: rijlessen vanaf 16,5 jaar',
     image: '/spec-2todrive.webp',
     imageAlt: 'Dashboard van een lesauto met toerenteller en lesauto-plak',
-    desc: 'Start al met rijlessen als je 16,5 jaar bent en doe je praktijkexamen vanaf je 17e verjaardag. Tot je 18e rij je onder begeleiding van je ouders of een andere begeleider.',
+    desc: 'Al rijlessen vanaf je 16,5 jaar en examen vanaf je 17e, met begeleider.'
   },
   {
     slug: 'rijlessen-faalangst-rijangst',
     name: 'Rijlessen bij faalangst en rijangst',
     image: '/spec-faalangst.webp',
     imageAlt: 'Rustig binnengebied met gele markering waar ontspannen geoefend kan worden',
-    desc: 'Speciaal voor leerlingen die spanning of angst ervaren achter het stuur. Met een rustige aanpak en het CBR-faalangstexamen zorg ik dat je met vertrouwen je examen doet.',
+    desc: 'Rustige lessen en het CBR-faalangstexamen voor extra vertrouwen.'
   },
   {
     slug: 'begeleiding-adhd-autisme',
     name: 'Begeleiding bij ADHD of autisme',
     image: '/spec-adhd.webp',
     imageAlt: 'Opgeruimd lesoverzicht en notitieblok naast het dashboard van een lesauto',
-    desc: 'Lesstijl, structuur en communicatie aangepast aan hoe jij leert. Door gerichte bijscholing geef ik lessen die rust en voorspelbaarheid bieden bij autisme of ADHD.',
+    desc: 'Lessen met rust en structuur, aangepast aan hoe jij leert.'
   },
 ];
 
