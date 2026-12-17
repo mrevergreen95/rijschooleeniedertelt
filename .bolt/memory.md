@@ -2,36 +2,36 @@
 
 ## Product intent & audience
 
-- Website is now for **Rijschool Een Ieder Telt**, a driving school in **Zaandam** (Zaanstreek). Fully rebuilt from the previous loodgieter/ABC Loodgieter project; no Heerlen/Parkstad references remain. Site language: Dutch.
-- Goal: leads via a multi-step application form, phone and WhatsApp; local SEO focus.
-- Services organized as 11 service pages (incl. trial lesson, 2toDrive, tussentijdse toets, spoed, schakelauto, etc.) and 12 hyperlocal place pages across the Zaanstreek, plus a **Pakketten & Tarieven** page: 4 packages (Basic → Gold, incl. free trial lesson, practical exam, installment payment) plus 9 standalone exam/extra rates.
-- Static pages: Over Mij (first-person, sections: Over mij, Ontstaan, Toekomst, Waarom kiezen), Contact, Review, Privacyverklaring, Algemene Voorwaarden.
+- Website voor **Rijschool Een Ieder Telt**, een rijschool in **Zaandam** (Zaanstreek). Site in het Nederlands.
+- Doel: leads via meerstaps aanmeldformulier, telefoon en WhatsApp; lokale SEO-focus.
+- 11 dienstpagina's (o.a. proefles, 2toDrive, tussentijdse toets, spoed, schakelauto) en 12 hyperlokale plaatspagina's in de Zaanstreek, plus **Pakketten & Tarieven**: 4 pakketten (Basic → Gold) en 9 losse tarieven.
+- Statische pagina's: Over Mij (ik-vorm), Contact, Review, Privacyverklaring, Algemene Voorwaarden.
 
 ## Brand personality & voice
 
-- Personal, one-person driving school: ik-vorm on the Over Mij / legal pages, **je-vorm** throughout user-facing copy (forms, success/error messages).
-- Friendly and approachable rather than corporate; emphasis on guidance, patience and exam success.
+- Persoonlijke eenmansrijschool: ik-vorm op Over Mij/juridische pagina's, **je-vorm** in gebruikersgerichte copy.
+- Vriendelijk en benaderbaar; nadruk op begeleiding, geduld en slaagkans.
 
 ## Visual design & UX direction
 
-- Hero "Jouw rijschool in Zaandam" with zooming photo, USP strip, 4 specialization cards, filterable services grid, gallery carousel, blog section, dark packages teaser.
-- Work-area section: interactive Leaflet map (OpenStreetMap/CartoDB tiles, no API keys) with Zaandam as main hub plus 12 Zaanstreek place pins; **no postcode input or form at the map** (previously explicitly removed). Map lazy-loads on scroll; pin click opens place page.
-- LeadForm: multi-step questions about driving lessons (situation, schakelauto/2toDrive/spoed, start moment). The former savings-calculator ("Besparingscheck") step was **fully removed**, including its JS.
-- WhatsApp-interceptor pattern (capture name + mobile first, one-tap confirmation) retained.
-- Service pages: sticky form (desktop), in-content form (mobile), TOC, FAQ accordion. Place pages: hyperlocal content, neighborhoods, arrival time, embedded map.
-- New hero + 4 specialization images, 6 gallery images, og image; old plumber imagery removed.
+- Hero "Jouw rijschool in Zaandam" met zoomende foto, USP-strip, 4 specialisatiekaarten, filterbare dienstengrid, galerijcarrousel, donkere pakketten-sectie.
+- **Kleurenpalet**: donkerblauw als basiskleur, aangevuld met lichtblauw **#5197f9** als accentkleur — specifiek voor tekst/accenten op donkere achtergronden (hero-accentwoord "Zaandam", "één vaste prijs" in pakketten, galerijaccenten). Donkerblauw accenten alleen op lichte achtergronden; contrast/leesbaarheid op donkere hero's is een expliciet aandachtspunt.
+- Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB, geen API keys), Zaandam als hub + 12 plaats-pins; **geen postcode-input of formulier bij de kaart**. Map lazy-loads; pin-click opent plaatspagina.
+- LeadForm: meerstaps (situatie, schakelauto/2toDrive/spoed, startmoment). Oude besparingscalculator-stap is volledig verwijderd.
+- WhatsApp-interceptor-patroon (naam + mobiel eerst, één-tap bevestiging) behouden.
+- Dienstpagina's: sticky formulier (desktop), in-content formulier (mobiel), TOC, FAQ-accordion. Plaatspagina's: hyperlokale content, wijken, aankomsttijd, kaart.
 
 ## Decisions, constraints & rationale
 
-- Stack: **Astro v5 + Tailwind v4**, fully static, no database; Lucide icons only; `@/` alias per `.bolt/prompt` (not restated further).
-- Leads via existing Webdash webhook router to portal + notifications; browser-side photo compression with offline recovery.
-- SEO: unique content per service and place page; cross-links services ↔ places ↔ blog; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamic sitemap (now includes /pakketten), robots.txt, canonicals, social tags, LCP hero preload.
-- Blog engine with auto-updating index/sitemap; 4 new articles (trial lesson, tussentijdse toets, driving anxiety/fear of failure, 2toDrive for parents) with matching images; old plumber articles deleted.
-- Build verified: **35 pages**, no errors; leftover missing `packages` import on homepage fixed; no residual plumber/Parkstad/Heerlen references anywhere.
+- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; Lucide-iconen; `@/`-alias conform `.bolt/prompt`.
+- Leads via bestaande Webdash-webhookrouter; browser-side fotocompressie met offline recovery.
+- SEO: unieke content per dienst/plaatspagina; cross-links; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap (incl. /pakketten), robots.txt, canonicals, LCP-hero-preload.
+- Blog met auto-index/sitemap; 4 artikelen; oude loodgieter-content volledig verwijderd.
+- Build geverifieerd: **35 pagina's**, geen fouten.
 
 ## Open questions & assumptions
 
-- Contact details (phone, email, WhatsApp number), opening hours and exact arrival times per place now reflect the driving school but may need verification from the user.
-- User asked to review the Over Mij texts and the packages/tariffs page for copy adjustments; response pending.
-- Google-review URL and Telegram-ID were previously missing; confirm whether they apply now.
-- Arrival times on the map are zone-based assumptions until corrected.
+- Contactgegevens (telefoon, e-mail, WhatsApp), openingstijden en aankomsttijden per plaats moeten mogelijk nog door de gebruiker geverifieerd worden.
+- Gebruiker vroeg om review van Over Mij-teksten en pakketten/tarieven-pagina; reactie pending.
+- Google-review-URL en Telegram-ID eerder gemist; bevestigen of die nu van toepassing zijn.
+- Aankomsttijden op de kaart zijn zone-based aannames tot correctie.
