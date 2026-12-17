@@ -4,6 +4,7 @@
 @theme {
   --color-brand-primary: #2f4e61;
   --color-brand-primary-dark: #243d4d;
+  --color-brand-light: #5197f9;
   --color-brand-dark: #16262f;
   --color-brand-tint: #e9eff3;
   --color-text-dark: #0f172a;
@@ -15,6 +16,7 @@
 html[data-skin="1"] {
   --brand: #2f4e61;
   --brand-dark: #243d4d;
+  --brand-light: #5197f9;
   --brand-deep: #16262f;
   --brand-tint: #e9eff3;
   --text-dark: #0f172a;
