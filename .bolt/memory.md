@@ -2,41 +2,36 @@
 
 ## Product intent & audience
 
-- Bedrijfswebsite voor **ABC Loodgieter** (abcloodgieter.nl), loodgietersbedrijf in Heerlen (Parkstad, Limburg). Site-taal: Nederlands. Doel: leads via aanvraagformulier, bellen en WhatsApp; nadruk op lokale SEO en 24/7 spoedservice.
-- Diensten in 5 categorieën: Lekkages & Spoedreparaties (24/7), Verstoppingen & Riolering (incl. camera-inspectie), Water- & Gasleidingen, CV-ketel & Verwarming (warmtepompen, vloerverwarming), Sanitair & Badkamer. 6 specialisaties als uitgelichte "flagship"-pagina's.
-- Contact: telefoon 0612342596, e-mail info@absloodgieter.nl (mogelijke typfout t.o.v. domein), vestiging Heerlen. Review-pagina op /review; Google-review-URL en Telegram-ID nog niet beschikbaar.
-- Geen prijzen op de site; copy richt zich op vakmanschap, snelheid en maatwerkoffertes.
+- Website is now for **Rijschool Een Ieder Telt**, a driving school in **Zaandam** (Zaanstreek). Fully rebuilt from the previous loodgieter/ABC Loodgieter project; no Heerlen/Parkstad references remain. Site language: Dutch.
+- Goal: leads via a multi-step application form, phone and WhatsApp; local SEO focus.
+- Services organized as 11 service pages (incl. trial lesson, 2toDrive, tussentijdse toets, spoed, schakelauto, etc.) and 12 hyperlocal place pages across the Zaanstreek, plus a **Pakketten & Tarieven** page: 4 packages (Basic → Gold, incl. free trial lesson, practical exam, installment payment) plus 9 standalone exam/extra rates.
+- Static pages: Over Mij (first-person, sections: Over mij, Ontstaan, Toekomst, Waarom kiezen), Contact, Review, Privacyverklaring, Algemene Voorwaarden.
 
 ## Brand personality & voice
 
-- Vakmanschap, betrouwbaarheid, snelheid; zakelijk maar benaderbaar, Nederlands.
-- "Loodgieter Heerlen" als zoekwoord-accent in hero-kop.
-- Beeldstijl: mensenloze vakwerk- en materiaalfotografie; typografisch merklogo + favicon (geen logo aangeleverd).
+- Personal, one-person driving school: ik-vorm on the Over Mij / legal pages, **je-vorm** throughout user-facing copy (forms, success/error messages).
+- Friendly and approachable rather than corporate; emphasis on guidance, patience and exam success.
 
 ## Visual design & UX direction
 
-- Hero met langzaam inzoomende vakwerkfoto, meerstaps aanvraagformulier in de hero (desktop rechts, mobiel onder tekst).
-- Vaste mobiele actiebalk (Bellen + Offerte) na hero-scroll; zwevende contactbel op desktop; donkere USP-strip over de hero.
-- Specialisatiekaarten, bento-dienstenraster (inklapbare categorieën), galerij-carrousel, blogoverzicht.
-- Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB-tiles, geen API-keys of accounts) in linker vlak met merkspeld op Heerlen en kleinere spelden op 14 omliggende kernen; info-kaartjes met plaatsnaam + aanrijtijd-badge (±30 min Heerlen, 30–45 min Parkstad-ring, "Zelfde dag" buitenste kernen); klik op speld opent plaatspagina; hover op plaatsnaam-kaart licht speld op. **Geen postcode-invoerveld of formulier bij de kaart** (expliciet verwijderd). Kaart lazy-load bij scroll.
-- WhatsApp-interceptor: WhatsApp-knoppen leggen eerst naam + 06-nummer vast als lead; na formulierverzending één-tik WhatsApp-bevestiging.
-- Dienstpagina's: sticky aanvraagformulier (desktop), formulier in content (mobiel), inhoudsopgave, FAQ-accordion.
-- 15 plaatspagina's met hyperlokale content, buurten, aankomsttijd, ingebedde kaart.
+- Hero "Jouw rijschool in Zaandam" with zooming photo, USP strip, 4 specialization cards, filterable services grid, gallery carousel, blog section, dark packages teaser.
+- Work-area section: interactive Leaflet map (OpenStreetMap/CartoDB tiles, no API keys) with Zaandam as main hub plus 12 Zaanstreek place pins; **no postcode input or form at the map** (previously explicitly removed). Map lazy-loads on scroll; pin click opens place page.
+- LeadForm: multi-step questions about driving lessons (situation, schakelauto/2toDrive/spoed, start moment). The former savings-calculator ("Besparingscheck") step was **fully removed**, including its JS.
+- WhatsApp-interceptor pattern (capture name + mobile first, one-tap confirmation) retained.
+- Service pages: sticky form (desktop), in-content form (mobile), TOC, FAQ accordion. Place pages: hyperlocal content, neighborhoods, arrival time, embedded map.
+- New hero + 4 specialization images, 6 gallery images, og image; old plumber imagery removed.
 
 ## Decisions, constraints & rationale
 
-- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; gebruiker vroeg webdash-template-v17. UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
-- Leads via bestaande Webdash webhook-router naar portal + notificaties; formulier comprimeert foto's in de browser, met offline-herstel en foutafhandeling.
-- SEO: unieke pagina per dienst en plaats; kruisverwijzingen diensten ↔ plaatsen ↔ blog; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, sociale deel-tags, LCP-preload hero.
-- Blog-engine met automatisch bijwerkend overzicht/sitemap; 3-4 seed-artikelen (lekkages opsporen, CV-onderhoud vóór winter, verstoppingen voorkomen).
-- Statische pagina's: Contact, Over Ons, Privacyverklaring (AVG), Algemene Voorwaarden, /review.
-- Build van alle 49 pagina's geslaagd; kaartversie geïmplementeerd zonder externe API's behalve openbare kaarttiles.
+- Stack: **Astro v5 + Tailwind v4**, fully static, no database; Lucide icons only; `@/` alias per `.bolt/prompt` (not restated further).
+- Leads via existing Webdash webhook router to portal + notifications; browser-side photo compression with offline recovery.
+- SEO: unique content per service and place page; cross-links services ↔ places ↔ blog; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamic sitemap (now includes /pakketten), robots.txt, canonicals, social tags, LCP hero preload.
+- Blog engine with auto-updating index/sitemap; 4 new articles (trial lesson, tussentijdse toets, driving anxiety/fear of failure, 2toDrive for parents) with matching images; old plumber articles deleted.
+- Build verified: **35 pages**, no errors; leftover missing `packages` import on homepage fixed; no residual plumber/Parkstad/Heerlen references anywhere.
 
 ## Open questions & assumptions
 
-- E-mailadres: info@absloodgieter.nl vs. info@abcloodgieter.nl (vermoedelijke typfout).
-- Apart WhatsApp-nummer of gewoon 0612342596?
-- Merkkleurrichting nog niet gekozen (bijv. donkerblauw + oranje vs. klassiek loodgieters-blauw).
-- Openingstijden onbekend; assumptie "24/7 bereikbaar" tot gebruiker iets anders meldt.
-- Google-review-URL en Telegram-ID ontbreken; velden blijven leeg tot aangeleverd.
-- Aanrijtijden op kaart zijn zone-aannames; wachten op correcte tijden van monteurs per plaats.
+- Contact details (phone, email, WhatsApp number), opening hours and exact arrival times per place now reflect the driving school but may need verification from the user.
+- User asked to review the Over Mij texts and the packages/tariffs page for copy adjustments; response pending.
+- Google-review URL and Telegram-ID were previously missing; confirm whether they apply now.
+- Arrival times on the map are zone-based assumptions until corrected.
