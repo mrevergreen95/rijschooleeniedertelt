@@ -117,6 +117,12 @@ export const locations: Location[] = [
 
 export const galleryImages = [
   {
+    src: '/WhatsApp_Image_2026-12-17_at_17.01.45.jpeg',
+    alt: 'Geslaagde leerling met het geslaagd-bord naast de lesauto in Zaandam',
+    width: 3840,
+    height: 5120,
+  },
+  {
     src: '/WhatsApp-Image-2025-07-08-at-21.29.13_1aa22e74.jpg',
     alt: 'Geslaagde leerling met het geslaagd-bord naast de lesauto in Zaandam',
     width: 1200,
