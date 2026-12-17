@@ -15,6 +15,7 @@
 ## Visual design & UX direction
 
 - Hero "Jouw rijschool in Zaandam" met zoomende foto, USP-strip, 4 specialisatiekaarten, filterbare dienstengrid, galerijcarrousel, donkere pakketten-sectie.
+- Hero-achtergrond is een foto van een geslaagde leerling (recent vervangen per gebruikersverzoek); donkere overlay blijft actief voor leesbaarheid van witte hero-tekst; afbeelding wordt als LCP preload geladen.
 - **Kleurenpalet**: donkerblauw als basiskleur, aangevuld met lichtblauw **#5197f9** als accentkleur — specifiek voor tekst/accenten op donkere achtergronden (hero-accentwoord "Zaandam", "één vaste prijs" in pakketten, galerijaccenten). Donkerblauw accenten alleen op lichte achtergronden; contrast/leesbaarheid op donkere hero's is een expliciet aandachtspunt.
 - Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB, geen API keys), Zaandam als hub + 12 plaats-pins; **geen postcode-input of formulier bij de kaart**. Map lazy-loads; pin-click opent plaatspagina.
 - LeadForm: meerstaps (situatie, schakelauto/2toDrive/spoed, startmoment). Oude besparingscalculator-stap is volledig verwijderd.
@@ -25,7 +26,7 @@
 
 - Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; Lucide-iconen; `@/`-alias conform `.bolt/prompt`.
 - Leads via bestaande Webdash-webhookrouter; browser-side fotocompressie met offline recovery.
-- SEO: unieke content per dienst/plaatspagina; cross-links; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap (incl. /pakketten), robots.txt, canonicals, LCP-hero-preload.
+- SEO: unieke content per dienst/plaatspagina; cross-links; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap (incl. /pakketten), robots.txt, canonicals, LCP-hero-preload (nu gericht op de nieuwe hero-foto).
 - Blog met auto-index/sitemap; 4 artikelen; oude loodgieter-content volledig verwijderd.
 - Build geverifieerd: **35 pagina's**, geen fouten.
 
