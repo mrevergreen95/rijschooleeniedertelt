@@ -211,18 +211,12 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
             <div class="pt-3.5 mt-3.5 border-t border-gray-100">
               <div class="flex items-center gap-2 mb-2.5">
                 <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting (optioneel)</span>
               </div>
               <div class="lf-field">
                 <textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea>
                 <label class="lf-label">Korte toelichting (optioneel)</label>
               </div>
-              <label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all">
-                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span>
-                <span class="text-xs font-semibold text-gray-600">Foto toevoegen (optioneel)</span>
-              </label>
-              <input type="file" id="lf-foto" accept="image/*" class="hidden" />
-              <div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div>
 
               <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1">
                 <label for="fax_number">Laat dit veld leeg</label>
@@ -289,7 +283,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         </div>
         <h3 class="font-extrabold text-xl text-text-dark">Bedankt voor je aanvraag!</h3>
         <p class="text-sm text-gray-500 mt-2 mb-6">Ik heb je gegevens goed ontvangen en neem zo snel mogelijk contact met je op.</p>
-        <p id="lf-fallback-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">Je foto was te groot om mee te sturen. Je kunt deze alsnog delen via WhatsApp of per e-mail.</p>
         <button type="button" id="lf-whatsapp-confirm" data-wa-direct="true" class="w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl py-3.5 px-4 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mb-3">
           <Icon name="whatsapp" class="w-5 h-5" />
           Bevestig via WhatsApp
@@ -351,8 +344,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         vraag3_tekst: '', vraag3_antwoord: '',
         fax_number: '',
       };
-      let compressedPhotoBase64: string | null = null;
-      let selectedFileName = '';
       let lastSubmittedPayload: any = null;
       let block2Unlocked = false;
       let block3Unlocked = false;
@@ -470,50 +461,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       bindInputs(['voornaam', 'achternaam', 'telefoonnummer', 'emailadres', 'adres', 'postcode', 'woonplaats', 'omschrijving', 'fax_number']);
       bindInputs(['sc_voornaam', 'sc_telefoon', 'sc_email', 'sc_omschrijving']);
 
-      // Photo upload + compression
-      const fotoInput = q('#lf-foto') as HTMLInputElement;
-      const fotoPreview = q('#lf-foto-preview') as HTMLElement;
-      if (fotoInput) {
-        fotoInput.addEventListener('change', () => {
-          const file = fotoInput.files?.[0];
-          if (!file) return;
-          if (file.size > 10 * 1024 * 1024) { showError('De foto is groter dan 10MB. Kies een kleinere foto.'); return; }
-          selectedFileName = file.name;
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              let w = img.width, h = img.height;
-              const max = 1200;
-              if (w > max || h > max) {
-                if (w > h) { h = Math.round((h / w) * max); w = max; }
-                else { w = Math.round((w / h) * max); h = max; }
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w; canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              if (!ctx) return;
-              ctx.drawImage(img, 0, 0, w, h);
-              compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
-              fotoPreview.classList.remove('hidden');
-              fotoPreview.innerHTML = `
-                <img src="${compressedPhotoBase64}" alt="Voorbeeld foto" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" />
-                <span style="flex:1;min-width:0;font-size:12px;color:#374151;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${selectedFileName.replace(/</g, '&lt;')}</span>
-                <button type="button" id="lf-foto-remove" style="font-size:12px;font-weight:700;color:#dc2626;background:none;border:0;cursor:pointer;">Verwijderen</button>`;
-              fotoPreview.querySelector('#lf-foto-remove')?.addEventListener('click', () => {
-                compressedPhotoBase64 = null;
-                selectedFileName = '';
-                fotoInput.value = '';
-                fotoPreview.classList.add('hidden');
-                fotoPreview.innerHTML = '';
-              });
-            };
-            img.src = (e.target as FileReader).result as string;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
       function showError(msg: string, elId = 'lf-error') {
         const el = q(`#${elId}`) as HTMLElement;
         if (!el) return;
@@ -554,8 +501,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           vraag2_antwoord: state.vraag2_antwoord || '',
           vraag3_tekst: state.vraag3_tekst || '',
           vraag3_antwoord: state.vraag3_antwoord || '',
-          foto_base64: (compressedPhotoBase64 && compressedPhotoBase64.length <= 5242880) ? compressedPhotoBase64 : null,
-          foto_naam: selectedFileName || 'bijlage.jpg',
           fax_number: state.fax_number || '',
         };
       }
@@ -628,10 +573,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
               body: JSON.stringify(payload),
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            if (payload.foto_base64 === null && compressedPhotoBase64) {
-              (q('#lf-fallback-note') as HTMLElement)?.classList.remove('hidden');
-            }
-            compressedPhotoBase64 = payload.foto_base64;
             show('success');
           } catch {
             queueOffline(payload);
@@ -660,7 +601,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         if (p.vraag2_tekst) lines.push(`${p.vraag2_tekst}: ${p.vraag2_antwoord}`);
         if (p.vraag3_tekst) lines.push(`${p.vraag3_tekst}: ${p.vraag3_antwoord}`);
         if (p.omschrijving) lines.push(`Toelichting: ${p.omschrijving}`);
-        if (p.foto_base64) lines.push('Foto bijgevoegd: Ja');
         const url = company.whatsapp + (company.whatsapp.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(lines.join('\n'));
         window.open(url, '_blank');
       });
@@ -671,15 +611,12 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         state.vraag1_tekst = ''; state.vraag1_antwoord = '';
         state.vraag2_tekst = ''; state.vraag2_antwoord = '';
         state.vraag3_tekst = ''; state.vraag3_antwoord = '';
-        compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null;
         block2Unlocked = false; block3Unlocked = false;
         qa('input').forEach((i) => { (i as HTMLInputElement).value = ''; });
         qa('textarea').forEach((t) => { (t as HTMLTextAreaElement).value = ''; });
         qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });
         block2.classList.remove('is-open');
         block3.classList.remove('is-open');
-        fotoPreview.classList.add('hidden');
-        fotoPreview.innerHTML = '';
         show('0');
       });
 
