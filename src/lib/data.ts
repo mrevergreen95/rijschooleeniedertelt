@@ -1,35 +1,35 @@
 export const company = {
-  name: 'ABC Loodgieter',
-  clientId: 'abcloodgieter',
-  domain: 'https://abcloodgieter.nl',
+  name: 'Rijschool Een Ieder Telt',
+  clientId: 'rijschooleeniedertelt',
+  domain: 'https://rijschooleeniedertelt.nl',
   skin: 1 as const,
   mapSide: 'left' as const,
-  phone: '06 12 34 25 96',
-  phoneLink: 'tel:+31612342596',
-  whatsapp: 'https://wa.me/31612342596',
-  email: 'info@abcloodgieter.nl',
-  leadEmail: 'info@abcloodgieter.nl',
+  phone: '06 48 33 63 52',
+  phoneLink: 'tel:+31648336352',
+  whatsapp: 'https://wa.me/31648336352',
+  email: 'info@rijschooleeniedertelt.nl',
+  leadEmail: 'info@rijschooleeniedertelt.nl',
   telegramChatId: '',
-  reviewUrl: '',
-  portalUrl: 'https://abcloodgieter.leadswebdashagency.nl/api/leads',
+  reviewUrl: 'https://g.page/r/CVYgQQs28eOXEBM/review',
+  portalUrl: 'https://rijschooleeniedertelt.leadswebdashagency.nl/api/leads',
   webhook: 'https://webdash-lead-router.little-king-94cc.workers.dev',
-  address: 'Heerlerbaan 1',
-  postalCode: '6417 CA',
-  city: 'Heerlen',
-  region: 'Limburg',
-  geo: { lat: 50.8866, lng: 5.9817 },
+  address: 'Zaandam',
+  postalCode: '',
+  city: 'Zaandam',
+  region: 'Zaanstreek',
+  geo: { lat: 52.442, lng: 4.8292 },
   kvk: '',
   openingHours: [
-    { day: 'Maandag', hours: '24/7 bereikbaar' },
-    { day: 'Dinsdag', hours: '24/7 bereikbaar' },
-    { day: 'Woensdag', hours: '24/7 bereikbaar' },
-    { day: 'Donderdag', hours: '24/7 bereikbaar' },
-    { day: 'Vrijdag', hours: '24/7 bereikbaar' },
-    { day: 'Zaterdag', hours: '24/7 bereikbaar' },
-    { day: 'Zondag', hours: '24/7 bereikbaar' },
+    { day: 'Maandag', hours: 'Op afspraak' },
+    { day: 'Dinsdag', hours: 'Op afspraak' },
+    { day: 'Woensdag', hours: 'Op afspraak' },
+    { day: 'Donderdag', hours: 'Op afspraak' },
+    { day: 'Vrijdag', hours: 'Op afspraak' },
+    { day: 'Zaterdag', hours: 'Op afspraak' },
+    { day: 'Zondag', hours: 'Gesloten' },
   ],
   defaultKeywords:
-    'loodgieter Heerlen, loodgietersbedrijf Parkstad, loodgieter Limburg, spoed loodgieter Heerlen, sanitair Heerlen, cv-ketel Heerlen',
+    'rijschool Zaandam, rijlessen Zaandam, autorijlessen Zaanstreek, rijbewijs B Zaandam, rijschool Purmerend, rijschool Amsterdam Noord',
 };
 
 export interface Service {
@@ -41,87 +41,54 @@ export interface Service {
 }
 
 export const serviceCategories = [
-  { slug: 'lekkages-spoedreparaties', name: 'Lekkages & Spoedreparaties', icon: 'droplet' },
-  { slug: 'verstoppingen-riolering', name: 'Verstoppingen & Riolering', icon: 'pipe' },
-  { slug: 'water-gasleidingen', name: 'Water- & Gasleidingen', icon: 'wrench' },
-  { slug: 'cv-ketel-verwarming', name: 'CV-ketel & Verwarming', icon: 'flame' },
-  { slug: 'sanitair-badkamer', name: 'Sanitair & Badkamer', icon: 'bath' },
+  { slug: 'autorijlessen', name: 'Autorijlessen', icon: 'car' },
+  { slug: 'begeleiding-opfrissen', name: 'Begeleiding & Opfriscursussen', icon: 'heart' },
 ];
 
 export const services: Service[] = [
-  // Lekkages & Spoedreparaties
-  { slug: 'waterlekkage-opsporen', name: 'Waterlekkage opsporen en verhelpen', icon: 'droplet', category: 'lekkages-spoedreparaties', shortDesc: '24/7 spoedservice' },
-  { slug: 'gaslekkage-repareren', name: 'Gaslekkage opsporen en repareren', icon: 'flame', category: 'lekkages-spoedreparaties', shortDesc: 'Veilig en gecertificeerd' },
-  { slug: 'gesprongen-waterleiding-repareren', name: 'Gesprongen waterleiding repareren', icon: 'pipe', category: 'lekkages-spoedreparaties', shortDesc: 'Directe hulp' },
-  { slug: 'lekkende-kraan-toilet-sifon', name: 'Lekkende kraan, toilet of sifon verhelpen', icon: 'wrench', category: 'lekkages-spoedreparaties', shortDesc: 'Snel en netjes' },
-  // Verstoppingen & Riolering
-  { slug: 'afvoer-ontstoppen', name: 'Afvoer ontstoppen', icon: 'pipe', category: 'verstoppingen-riolering', shortDesc: 'Gootsteen, douche, bad, wasmachine' },
-  { slug: 'toilet-ontstoppen', name: 'Toilet ontstoppen', icon: 'toilet', category: 'verstoppingen-riolering', shortDesc: 'Vandaag nog verholpen' },
-  { slug: 'riool-ontstoppen-reinigen', name: 'Riool ontstoppen en reinigen', icon: 'pipe', category: 'verstoppingen-riolering', shortDesc: 'Professionele reiniging' },
-  { slug: 'rioolinspectie-camera', name: 'Rioolinspectie (camera-inspectie)', icon: 'camera', category: 'verstoppingen-riolering', shortDesc: 'Zicht op het probleem' },
-  { slug: 'riolering-aanleggen-repareren', name: 'Riolering aanleggen, repareren en vervangen', icon: 'construction', category: 'verstoppingen-riolering', shortDesc: 'Van aanleg tot vervanging' },
-  // Water- & Gasleidingen
-  { slug: 'waterleidingen-aanleggen-verleggen', name: 'Waterleidingen aanleggen, verleggen en vervangen', icon: 'pipe', category: 'water-gasleidingen', shortDesc: 'Kopervers en meer' },
-  { slug: 'gasleidingen-aanleggen-afpersen', name: 'Gasleidingen aanleggen, verleggen en afpersen', icon: 'flame', category: 'water-gasleidingen', shortDesc: 'Volgens geldende normen' },
-  { slug: 'buitenkraan-aanleggen-vorstvrij', name: 'Buitenkraan aanleggen en vorstvrij maken', icon: 'snow', category: 'water-gasleidingen', shortDesc: 'Winterklaar gemaakt' },
-  { slug: 'waterontharder-installeren', name: 'Waterontharder installeren', icon: 'droplet', category: 'water-gasleidingen', shortDesc: 'Zacht water in heel huis' },
-  { slug: 'waterdruk-verbeteren', name: 'Waterdruk verbeteren', icon: 'gauge', category: 'water-gasleidingen', shortDesc: 'Krachtige straal' },
-  // CV-ketel & Verwarming
-  { slug: 'cv-ketel-installeren-onderhouden', name: 'CV-ketel installeren, vervangen en onderhouden', icon: 'flame', category: 'cv-ketel-verwarming', shortDesc: 'A-merken met garantie' },
-  { slug: 'cv-storingen-verhelpen', name: 'CV-storingen verhelpen', icon: 'bolt', category: 'cv-ketel-verwarming', shortDesc: 'Ook vandaag nog' },
-  { slug: 'radiatoren-plaatsen-verleggen', name: 'Radiatoren plaatsen, verleggen en vervangen', icon: 'radiator', category: 'cv-ketel-verwarming', shortDesc: 'Design of klassiek' },
-  { slug: 'vloerverwarming-aanleggen-spoelen', name: 'Vloerverwarming aanleggen, spoelen en inregelen', icon: 'thermometer', category: 'cv-ketel-verwarming', shortDesc: 'Comfortabele warmte' },
-  { slug: 'thermostaat-slimme-verwarming', name: 'Thermostaat en slimme verwarming aansluiten', icon: 'gauge', category: 'cv-ketel-verwarming', shortDesc: 'Slim verwarmen, besparen' },
-  { slug: 'hybride-warmtepomp-installeren', name: 'Hybride warmtepomp installeren', icon: 'leaf', category: 'cv-ketel-verwarming', shortDesc: 'Duurzaam en energiebesparend' },
-  // Sanitair & Badkamer
-  { slug: 'sanitair-monteren-vervangen', name: 'Sanitair monteren en vervangen', icon: 'bath', category: 'sanitair-badkamer', shortDesc: 'Toilet, wastafel, douche, bad' },
-  { slug: 'kranen-regendouches-plaatsen', name: 'Kranen en regendouches plaatsen', icon: 'droplet', category: 'sanitair-badkamer', shortDesc: 'Van basiskraan tot regendouche' },
-  { slug: 'complete-badkamerinstallatie', name: 'Complete badkamer- en toiletinstallatie', icon: 'bath', category: 'sanitair-badkamer', shortDesc: 'Leidingwerk en afmontage' },
-  { slug: 'keuken-leidingwerk-afvoer', name: 'Keuken leidingwerk en afvoer voorbereiden', icon: 'wrench', category: 'sanitair-badkamer', shortDesc: 'Klaar voor uw keukenmontage' },
+  // Autorijlessen
+  { slug: 'autorijles-schakelauto', name: 'Autorijles schakelauto', icon: 'car', category: 'autorijlessen', shortDesc: 'Rijbewijs B met handschakeling' },
+  { slug: 'proefles-intake', name: 'Proefles en persoonlijk intakegesprek', icon: 'user', category: 'autorijlessen', shortDesc: 'Kennismaken voor € 60' },
+  { slug: 'spoedcursus-rijopleiding', name: 'Spoedcursus en versnelde rijopleiding', icon: 'bolt', category: 'autorijlessen', shortDesc: 'Snel naar je rijbewijs' },
+  { slug: '2todrive-rijlessen', name: '2toDrive (rijlessen vanaf 16,5 jaar)', icon: 'cap', category: 'autorijlessen', shortDesc: 'Vanaf 16,5 jaar starten' },
+  { slug: 'tussentijdse-toets', name: 'Tussentijdse toets (TTT)', icon: 'clipboard', category: 'autorijlessen', shortDesc: 'Echte examenervaring opdoen' },
+  { slug: 'cbr-praktijkexamen', name: 'CBR praktijkexamen en herexamen', icon: 'flag', category: 'autorijlessen', shortDesc: 'Volledig geregeld' },
+  { slug: 'bnor-examen', name: 'BNOR-examen (staatsexamen)', icon: 'road', category: 'autorijlessen', shortDesc: 'Groot rijbewijs B halen' },
+  // Begeleiding & Opfriscursussen
+  { slug: 'rijlessen-faalangst-rijangst', name: 'Rijlessen bij faalangst en rijangst', icon: 'heart', category: 'begeleiding-opfrissen', shortDesc: 'Incl. faalangstexamen' },
+  { slug: 'begeleiding-adhd-autisme', name: 'Begeleiding voor leerlingen met ADHD of autisme', icon: 'user', category: 'begeleiding-opfrissen', shortDesc: 'Rust en structuur' },
+  { slug: 'opfriscursus-rijbewijsbezitters', name: 'Opfriscursus voor rijbewijsbezitters', icon: 'refresh', category: 'begeleiding-opfrissen', shortDesc: 'Snelweg, parkeren, verkeer' },
+  { slug: 'rijvaardigheid-senioren', name: 'Rijvaardigheidsadvies en opfrislessen voor senioren', icon: 'shield', category: 'begeleiding-opfrissen', shortDesc: 'Zelfverzekerd de weg op' },
 ];
 
 export const specializations = [
   {
-    slug: 'waterlekkage-opsporen',
-    name: 'Lekkages opsporen & verhelpen',
-    image: '/spec-lekkages.webp',
-    imageAlt: 'Vakman meet vocht in een muur met een digitale vochtmeter tijdens lekkageopsporing',
-    desc: 'Verborgen lekkages vinden zonder slopen, dankzij moderne meettechnieken. Vervolgens verhelpen wij het probleem vakkundig en voorkomen we waterschade.',
+    slug: 'autorijles-schakelauto',
+    name: 'Autorijles in de schakelauto',
+    image: '/spec-schakelauto.webp',
+    imageAlt: 'Schakelpook en pedalen van een moderne lesauto met koppelingspedaal',
+    desc: 'Je rijbewijs B halen in een moderne schakelauto, zodat je na je examen in elke auto kunt rijden. Ik leer je de koppeling en het schakelen stap voor stap aan, in jouw tempo.',
   },
   {
-    slug: 'afvoer-ontstoppen',
-    name: 'Verstoppingen & Riool ontstoppen',
-    image: '/spec-riolering.webp',
-    imageAlt: 'Professionele rioolontstoppingsspiraal en afvoerleidingen in een technische ruimte',
-    desc: 'Van gootsteen tot hoofdriool: wij ontstoppen elke afvoer snel en grondig. Met camera-inspectie controleren wij dat de leiding volledig vrij is.',
+    slug: '2todrive-rijlessen',
+    name: '2toDrive: rijlessen vanaf 16,5 jaar',
+    image: '/spec-2todrive.webp',
+    imageAlt: 'Dashboard van een lesauto met toerenteller en lesauto-plak',
+    desc: 'Start al met rijlessen als je 16,5 jaar bent en doe je praktijkexamen vanaf je 17e verjaardag. Tot je 18e rij je onder begeleiding van je ouders of een andere begeleider.',
   },
   {
-    slug: 'cv-ketel-installeren-onderhouden',
-    name: 'CV-ketel installatie, onderhoud & storingen',
-    image: '/spec-cv.webp',
-    imageAlt: 'Moderne cv-ketel met nette koperen leidingen aan een technische muur',
-    desc: 'Installatie, vervanging en onderhoud van alle A-merken cv-ketels. Bij storingen zijn wij snel ter plaatse, zodat u weer warm water en verwarming heeft.',
+    slug: 'rijlessen-faalangst-rijangst',
+    name: 'Rijlessen bij faalangst en rijangst',
+    image: '/spec-faalangst.webp',
+    imageAlt: 'Rustig binnengebied met gele markering waar ontspannen geoefend kan worden',
+    desc: 'Speciaal voor leerlingen die spanning of angst ervaren achter het stuur. Met een rustige aanpak en het CBR-faalangstexamen zorg ik dat je met vertrouwen je examen doet.',
   },
   {
-    slug: 'waterleidingen-aanleggen-verleggen',
-    name: 'Water- & Gasleidingen aanleggen',
-    image: '/spec-leidingen.webp',
-    imageAlt: 'Nette koperen waterleidingen en gasleidingen in een nieuw gebouwde spouwmuur',
-    desc: 'Nieuwe leidingwerk-aanleg, verlenging en vervanging voor water en gas. Vakkundig afgeperst en volledig volgens de geldende veiligheidsnormen.',
-  },
-  {
-    slug: 'complete-badkamerinstallatie',
-    name: 'Sanitair & Badkamer installatie',
-    image: '/spec-sanitair.webp',
-    imageAlt: 'Strak geplaatste wastafel en kraan in een modern afgewerkte badkamer',
-    desc: 'Van los sanitair tot complete badkamerrenovaties. Wij verzorgen het leidingwerk, de installatie en de afmontage tot in het kleinste detail.',
-  },
-  {
-    slug: 'vloerverwarming-aanleggen-spoelen',
-    name: 'Vloerverwarming & Radiatoren',
-    image: '/spec-vloerverwarming.webp',
-    imageAlt: 'Vloerverwarmingsleidingen die worden gelegd op isolatiemateriaal in een nieuwbouwruimte',
-    desc: 'Comfortabele vloerverwarming voor de hele woning: aanleg, spoelen en inregelen. Ook plaatsen en vervangen wij uw radiatoren vakkundig.',
+    slug: 'begeleiding-adhd-autisme',
+    name: 'Begeleiding bij ADHD of autisme',
+    image: '/spec-adhd.webp',
+    imageAlt: 'Opgeruimd lesoverzicht en notitieblok naast het dashboard van een lesauto',
+    desc: 'Lesstijl, structuur en communicatie aangepast aan hoe jij leert. Door gerichte bijscholing geef ik lessen die rust en voorspelbaarheid bieden bij autisme of ADHD.',
   },
 ];
 
@@ -134,65 +101,115 @@ export interface Location {
 }
 
 export const locations: Location[] = [
-  { slug: 'heerlen', name: 'Heerlen', lat: 50.8882, lng: 5.9795, neighborhoods: ['Centrum', 'Heerlerbaan', 'Heerlerheide', 'Heksenberg', 'Molenberg', 'Weltermolen'] },
-  { slug: 'kerkrade', name: 'Kerkrade', lat: 50.8658, lng: 6.0625, neighborhoods: ['Centrum', 'Chevremont', 'Haanrade', 'Holz', 'Rolduc'] },
-  { slug: 'brunssum', name: 'Brunssum', lat: 50.9453, lng: 5.9694, neighborhoods: ['Centrum', 'Heerlerheide', 'Rumpen', 'Schinveldseweg'] },
-  { slug: 'landgraaf', name: 'Landgraaf', lat: 50.8925, lng: 6.0297, neighborhoods: ['Nieuwenhagen', 'Schaesberg', 'Strijthagen', 'Ubach over Worms'] },
-  { slug: 'hoensbroek', name: 'Hoensbroek', lat: 50.9219, lng: 5.9278, neighborhoods: ['Centrum', 'Mariarade', 'Terschuren', 'Voerendaalseweg'] },
-  { slug: 'sittard', name: 'Sittard', lat: 50.9983, lng: 5.8694, neighborhoods: ['Centrum', 'Overhoven', 'Sittard-Oost', 'Stadsveld'] },
-  { slug: 'vaals', name: 'Vaals', lat: 50.7708, lng: 6.0181, neighborhoods: ['Centrum', 'Vaalserberg', 'Wolfhaag'] },
-  { slug: 'simpelveld', name: 'Simpelveld', lat: 50.8347, lng: 5.9822, neighborhoods: ['Centrum', 'Bocholtz', 'Huls'] },
-  { slug: 'voerendaal', name: 'Voerendaal', lat: 50.8789, lng: 5.9322, neighborhoods: ['Centrum', 'Klimmen', 'Puth', 'Rijckholt'] },
-  { slug: 'nuth', name: 'Nuth', lat: 50.9183, lng: 5.8856, neighborhoods: ['Centrum', 'Hulsberg', 'Schimmert', 'Vaesrade'] },
-  { slug: 'gulpen', name: 'Gulpen', lat: 50.8147, lng: 5.8894, neighborhoods: ['Centrum', 'Wijlre', 'Slenaken'] },
-  { slug: 'merkstein-heerlen', name: 'Merkstein (Heerlen)', lat: 50.9105, lng: 5.988, neighborhoods: ['Merkstein', 'Vrieheide', 'De Dass'] },
-  { slug: 'eygelshoven', name: 'Eygelshoven', lat: 50.8931, lng: 6.0592, neighborhoods: ['Centrum', 'Hopel', 'Bleijerheide'] },
-  { slug: 'schaesberg', name: 'Schaesberg', lat: 50.8975, lng: 6.015, neighborhoods: ['Centrum', 'Nieuw-Schaesberg'] },
-  { slug: 'beekdaelen', name: 'Beekdaelen', lat: 50.9389, lng: 5.9056, neighborhoods: ['Bingelrade', 'Jabeek', 'Onderste vennen', 'Wessem'] },
+  { slug: 'purmerend', name: 'Purmerend', lat: 52.505, lng: 4.9639, neighborhoods: ['Centrum', 'Overwhere', 'Wherpolder', 'Weidevenne'] },
+  { slug: 'amsterdam-noord', name: 'Amsterdam Noord', lat: 52.3939, lng: 4.908, neighborhoods: ['Nieuwendammerdijk', 'Van der Pek', 'Tuindorp Nieuwendam', 'Landelijk Noord'] },
+  { slug: 'amsterdam-west', name: 'Amsterdam West', lat: 52.3874, lng: 4.8528, neighborhoods: ['De Baarsjes', 'Bos en Lommer', 'Osdorp', 'Slotervaart'] },
+  { slug: 'wormerveer', name: 'Wormerveer', lat: 52.4925, lng: 4.675, neighborhoods: ['Centrum', 'Wormerveer-Noord', 'De Weel'] },
+  { slug: 'zaandijk', name: 'Zaanstad - Zaandijk', lat: 52.4716, lng: 4.8153, neighborhoods: ['Gorterbuurt', 'Zilkerduin', 'Lagedijk'] },
+  { slug: 'koog-aan-de-zaan', name: 'Koog aan de Zaan', lat: 52.4703, lng: 4.7944, neighborhoods: ['Centrum', 'Verwersbuurt'] },
+  { slug: 'wormer', name: 'Wormer', lat: 52.4956, lng: 4.7136, neighborhoods: ['Dorpskern', 'Jisperveld'] },
+  { slug: 'oostzaan', name: 'Oostzaan', lat: 52.4286, lng: 4.8664, neighborhoods: ['Kerkbuurt', 'Zuid-Dorpsstraat'] },
+  { slug: 'assendelft', name: 'Assendelft', lat: 52.4564, lng: 4.7297, neighborhoods: ['Bovenlanden', 'Velserzijde', 'Nauernasche Vaart'] },
+  { slug: 'krommenie', name: 'Krommenie', lat: 52.4989, lng: 4.6322, neighborhoods: ['Centrum', 'Krommenie-Noord', 'Driehuis'] },
+  { slug: 'westzaan', name: 'Westzaan', lat: 52.4642, lng: 4.8039, neighborhoods: ['Dorpsstraat', 'Het Wostak'] },
+  { slug: 'landsmeer', name: 'Landsmeer', lat: 52.4311, lng: 4.9147, neighborhoods: ['Centrum', 'De Zoest', 'Den Ilp'] },
 ];
 
 export const galleryImages = [
   {
     src: '/gallery-1.webp',
-    alt: 'Strak geplaatste regendouche met antiek-messing mengkraan in een gerenoveerde badkamer',
+    alt: 'Interieur van een moderne lesauto met stuur, spiegel en dashboard klaar voor de rijles',
     width: 800,
     height: 450,
   },
   {
     src: '/gallery-2.webp',
-    alt: 'Nieuw geïnstalleerde cv-ketel met nette koperen leidingen en gasaansluiting in een berging',
+    alt: 'Schakelpook met handrem van een lesauto tijdens oefening met achteruit rijden',
     width: 800,
     height: 450,
   },
   {
     src: '/gallery-3.webp',
-    alt: 'Vloerverwarmingsmat met gestrekte leidingen die wordt voorbereid voor egaliseren in een nieuwbouwwoning',
+    alt: 'Verkeersbord van een oefenroute in een rustige woonwijk in de Zaanstreek',
     width: 800,
     height: 450,
   },
   {
     src: '/gallery-4.webp',
-    alt: 'Professionele camera-inspectie van een rioolleiding met beeldschermopname in een kruipruimte',
+    alt: 'Lesoverzicht en notitieboek van de rijinstructeur op het dashboard van een lesauto',
     width: 800,
     height: 450,
   },
   {
     src: '/gallery-5.webp',
-    alt: 'Vervangen wastafel met design-mengkraan en spiegelkast in een opgefraste badkamer',
+    alt: 'Woningstraat in Zaandam waar leerlingen praktisch oefenen met parkeren',
     width: 800,
     height: 450,
   },
   {
     src: '/gallery-6.webp',
-    alt: 'Zinken dakgoot en afvoerpijp na professionele reiniging en montage aan een woning',
+    alt: 'Detail van een lesauto met dakplak geparkeerd langs een gracht in de Zaanstreek',
     width: 800,
     height: 450,
   },
 ];
 
 export const usps = [
-  { icon: 'clock', title: '24/7 spoedservice', subtext: 'Ook in de avond, nacht en weekends direct bereikbaar.' },
-  { icon: 'bolt', title: 'Snelle hulp in Parkstad', subtext: 'Binnen een uur ter plaatse in Heerlen en omstreken.' },
-  { icon: 'star', title: 'Vakmanschap sinds jaar en dag', subtext: 'Gecertificeerde vakmensen, geen onderaannemers.' },
-  { icon: 'shield', title: 'Vaste prijzen, maatwerkofferte', subtext: 'Vooraf duidelijk over de kosten, nooit verrassingen.' },
+  { icon: 'user', title: 'Persoonlijke begeleiding', subtext: 'Lessen volledig afgestemd op jouw tempo en leerstijl.' },
+  { icon: 'heart', title: 'Geduldige en rustige aanpak', subtext: 'Een veilige, motiverende leeromgeving zonder druk.' },
+  { icon: 'brain', title: 'Specialist angst, ADHD & autisme', subtext: 'Gerichte bijscholing en maatwerk voor elke leerling.' },
+  { icon: 'shield', title: 'Duidelijke pakketten en tarieven', subtext: 'Vooraf vast om welke prijs — termijnbetaling mogelijk.' },
+];
+
+export interface Package {
+  slug: string;
+  name: string;
+  price: string;
+  lessons: string;
+  features: string[];
+  featured?: boolean;
+}
+
+export const packages: Package[] = [
+  {
+    slug: 'basic',
+    name: 'Basic',
+    price: '1.004',
+    lessons: '10 Lessen',
+    features: ['10 rijlessen', 'Gratis proefles t.w.v. € 60', 'Inclusief praktijkexamen', 'Termijnbetaling mogelijk'],
+  },
+  {
+    slug: 'premium',
+    name: 'Premium',
+    price: '1.814',
+    lessons: '20 Lessen',
+    features: ['20 rijlessen', 'Gratis proefles t.w.v. € 60', 'Inclusief praktijkexamen', 'Termijnbetaling mogelijk'],
+    featured: true,
+  },
+  {
+    slug: 'deluxe',
+    name: 'Deluxe',
+    price: '2.624',
+    lessons: '30 Lessen',
+    features: ['30 rijlessen', 'Gratis proefles t.w.v. € 60', 'Inclusief praktijkexamen', 'Termijnbetaling mogelijk'],
+  },
+  {
+    slug: 'gold',
+    name: 'Gold',
+    price: '3.434',
+    lessons: '40 Lessen',
+    features: ['40 rijlessen', 'Gratis proefles t.w.v. € 60', 'Inclusief praktijkexamen', 'Termijnbetaling mogelijk'],
+  },
+];
+
+export const extraTariffs = [
+  { name: 'Proefles 60 minuten', price: '€ 60' },
+  { name: 'Losse rijles (90 min.)', price: '€ 81,-' },
+  { name: 'Opfrisles (60 min.)', price: '€ 65,-' },
+  { name: 'Opfrisles (90 min.)', price: '€ 97,50' },
+  { name: 'Praktijkexamen B', price: '€ 193,50' },
+  { name: 'Tussentijdse toets B', price: '€ 193,50' },
+  { name: 'Faalangst examen B', price: '€ 252,-' },
+  { name: 'BNOR B examen', price: '€ 214,-' },
+  { name: 'Theorie-examen', price: '€ 55,50' },
 ];

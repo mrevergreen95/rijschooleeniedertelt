@@ -1,53 +1,50 @@
 ---
-import { company, specializations, services, serviceCategories, locations, galleryImages, usps } from '@/lib/data';
+import { company, specializations, services, serviceCategories, locations, galleryImages, usps, packages } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import '@/styles/globals.css';
 
 const arrivalBySlug: Record<string, string> = {
-  heerlen: '± 30 min',
-  'merkstein-heerlen': '± 30 min',
-  eygelshoven: '± 30 min',
-  schaesberg: '± 30 min',
-  kerkrade: '30 – 45 min',
-  brunssum: '30 – 45 min',
-  landgraaf: '30 – 45 min',
-  hoensbroek: '30 – 45 min',
-  nuth: '30 – 45 min',
-  voerendaal: '30 – 45 min',
-  simpelveld: '30 – 45 min',
-  sittard: 'Zelfde dag',
-  vaals: 'Zelfde dag',
-  gulpen: 'Zelfde dag',
-  beekdaelen: 'Zelfde dag',
+  purmerend: '± 30 min',
+  'amsterdam-noord': '± 30 min',
+  'amsterdam-west': '30 – 45 min',
+  wormerveer: '± 30 min',
+  zaandijk: '± 30 min',
+  'koog-aan-de-zaan': '± 30 min',
+  wormer: '± 30 min',
+  oostzaan: '± 30 min',
+  assendelft: '± 30 min',
+  krommenie: '30 – 45 min',
+  westzaan: '± 30 min',
+  landsmeer: '30 – 45 min',
 };
 
-const mapLatitudes = locations.map((loc) => loc.lat);
-const mapLongitudes = locations.map((loc) => loc.lng);
+const hq = { name: company.city, lat: company.geo.lat, lng: company.geo.lng };
+const mapLatitudes = [hq.lat, ...locations.map((loc) => loc.lat)];
+const mapLongitudes = [hq.lng, ...locations.map((loc) => loc.lng)];
 const mapMinLat = Math.min(...mapLatitudes);
 const mapMaxLat = Math.max(...mapLatitudes);
 const mapMinLng = Math.min(...mapLongitudes);
 const mapMaxLng = Math.max(...mapLongitudes);
-const mapPosition = (loc: typeof locations[number]) => {
-  const x = 12 + ((loc.lng - mapMinLng) / (mapMaxLng - mapMinLng)) * 76;
-  const y = 12 + ((mapMaxLat - loc.lat) / (mapMaxLat - mapMinLat)) * 76;
+const mapPosition = (lat: number, lng: number) => {
+  const x = 12 + ((lng - mapMinLng) / (mapMaxLng - mapMinLng)) * 76;
+  const y = 12 + ((mapMaxLat - lat) / (mapMaxLat - mapMinLat)) * 76;
   return `left: ${x.toFixed(2)}%; top: ${y.toFixed(2)}%;`;
 };
 
 const initialCategory = serviceCategories[0];
 
-const title = 'Loodgieter Heerlen | ABC Loodgieter — 24/7 Spoedservice Parkstad';
-const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers. Vakwerk met garantie — vraag vandaag uw offerte aan.';
-
-// Blog posts loaded client-side from /blog.json
+const title = 'Rijschool Zaandam | Rijschool Een Ieder Telt — Proefles € 60';
+const description =
+  'Rijschool in Zaandam en de Zaanstreek. Persoonlijke rijlessen voor beginners en leerlingen met faalangst, ADHD of autisme. Boek nu je proefles en start snel met rijden.';
 ---
 
 <Layout title={title} description={description} preloadImage="/hero-bg.webp">
   {/* HERO */}
   <section class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/hero-bg.webp" alt="Vakwerk van een loodgieter: nette koperen leidingen en gereedschap bij een moderne installatie" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
+      <img src="/hero-bg.webp" alt="Moderne lesauto langs een Zaanse gracht, klaar voor de rijles" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
       <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.64) 100%);"></div>
     </div>
 
@@ -56,40 +53,40 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
         <div class="flex flex-col items-center lg:items-start">
           <span class="inline-flex items-center gap-2 border text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-wider bg-brand-primary/20 border-brand-primary/50 text-white">
             <span class="w-2 h-2 rounded-full animate-pulse bg-brand-primary"></span>
-            24/7 spoedservice in {company.city} & Parkstad
+            Rijlessen in {company.city} &amp; de Zaanstreek
           </span>
           <h1 class="font-extrabold leading-[1.12] tracking-tight mb-6 text-white" style="font-size: clamp(32px, 5vw, 54px);">
-            Uw loodgieter in <span class="text-brand-primary">Heerlen</span><br />en heel Parkstad
+            Jouw rijschool in <span class="text-brand-primary">Zaandam</span><br />en heel de Zaanstreek
           </h1>
           <p class="text-gray-200 text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
-            Van acute lekkage tot complete badkamerinstallatie. {company.name} levert vakwerk met garantie — snel, netjes en met een heldere maatwerkofferte vooraf.
+            Van je eerste les achter het stuur tot met vertrouwen je praktijkexamen. {company.name} geeft persoonlijke rijlessen in jouw tempo — met extra begeleiding bij faalangst, ADHD of autisme.
           </p>
           <ul class="space-y-3 mb-8 inline-block text-left">
             <li class="flex items-center gap-3">
               <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Binnen een uur ter plaatse bij spoed</span>
+              <span class="font-semibold text-sm sm:text-base text-white">Gratis proefles t.w.v. € 60 bij elk pakket</span>
             </li>
             <li class="flex items-center gap-3">
               <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Gecertificeerde vakmensen, geen onderaannemers</span>
+              <span class="font-semibold text-sm sm:text-base text-white">Geduldige persoonlijke aanpak, geen-op-vooruit plan</span>
             </li>
             <li class="flex items-center gap-3">
               <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Duidelijke maatwerkofferte, geen verrassingen</span>
+              <span class="font-semibold text-sm sm:text-base text-white">Specialist bij faalangst, ADHD en autisme</span>
             </li>
             <li class="flex items-center gap-3">
               <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Ook 's avonds, 's nachts en in weekenden</span>
+              <span class="font-semibold text-sm sm:text-base text-white">Termijnbetaling mogelijk en flexibel te plannen</span>
             </li>
           </ul>
           <div class="w-full flex justify-start items-start text-left self-start">
-            <div class="scale-[0.62] origin-left bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 max-w-xs">
+            <a href={company.reviewUrl} target="_blank" rel="noopener" class="scale-[0.62] origin-left bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 max-w-xs block no-underline hover:bg-white/15 transition-colors">
               <div class="flex items-center gap-1 mb-1.5">
                 {[0,1,2,3,4].map(() => <Icon name="star" class="w-4 h-4 text-amber-400" />)}
               </div>
-              <p class="text-white font-bold text-sm">Klantbeoordeling</p>
-              <p class="text-gray-300 text-xs">5,0 op 5 — op basis van tevreden klanten in Parkstad</p>
-            </div>
+              <p class="text-white font-bold text-sm">Google-review achterlaten</p>
+              <p class="text-gray-300 text-xs">Deed je mee? Deel jouw ervaring met de rijschool.</p>
+            </a>
           </div>
         </div>
 
@@ -127,14 +124,14 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Onze expertises
+          Mijn expertises
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Onze <span class="text-brand-primary">specialisaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Zes vakgebieden waar wij dagelijks op topniveau in excelleren — van spoedlekkage tot complete badkamerrenovatie.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Waar ik <span class="text-brand-primary">goed in ben</span></h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Vier vakgebieden waar ik elke dag met plezier aan werk — van je eerste schakelles tot specifieke begeleiding bij spanning of ADHD.</p>
       </div>
       <div class="flex flex-wrap justify-center gap-8">
         {specializations.map((spec) => (
-          <a href={`/diensten/${spec.slug}`} class="group flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[380px] bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:border-brand-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left no-underline">
+          <a href={`/diensten/${spec.slug}`} class="group flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)] max-w-[380px] bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:border-brand-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left no-underline">
             <div class="relative h-48 w-full overflow-hidden bg-gray-100">
               <img src={spec.image} alt={spec.imageAlt} width="640" height="384" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
@@ -161,8 +158,8 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Alle diensten
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Alles voor uw <span class="text-brand-primary">installaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van lekkage tot leidingwerk: elke klus wordt door eigen vakmensen uitgevoerd. Klik op een categorie voor alle diensten.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Alles voor je <span class="text-brand-primary">rijbewijs</span></h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van proefles tot praktijkexamen en van spoedcursus tot opfriscursus. Klik op een categorie voor alle mogelijkheden.</p>
       </div>
       <div id="diensten-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
         {serviceCategories.map((cat, idx) => (
@@ -219,15 +216,15 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Ons werkgebied
+          Mijn werkgebied
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en heel Parkstad</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van Heerlen tot Sittard en van Vaals tot Brunssum: onze monteurs zijn dag en nacht snel ter plaatse.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Rijlessen in <span class="text-brand-primary">{company.city}</span> en heel de Zaanstreek</h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van Zaandam tot Purmerend en van Wormerveer tot Landsmeer: ik kom graag bij je in de buurt aan de les ophalen.</p>
       </div>
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         <div class="lg:col-span-5">
-          <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van ABC Loodgieter">
-            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Heerlen en Parkstad">
+          <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van Rijschool Een Ieder Telt">
+            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Zaandam en de Zaanstreek">
               <defs>
                 <pattern id="wg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                   <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="1" />
@@ -247,45 +244,63 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
               <path class="wg-map-river" d="M478 -20 C430 72 458 126 432 196 S468 316 418 480" />
               <circle cx="302" cy="230" r="112" class="wg-map-radius wg-map-radius-outer" />
               <circle cx="302" cy="230" r="68" class="wg-map-radius wg-map-radius-inner" />
-              <text x="28" y="38" class="wg-map-caption">REGIO PARKSTAD</text>
-              <text x="28" y="58" class="wg-map-subcaption">Lokale service &amp; spoedhulp</text>
+              <text x="28" y="38" class="wg-map-caption">DE ZAANSTREEK</text>
+              <text x="28" y="58" class="wg-map-subcaption">Rijlessen &amp; examens</text>
             </svg>
 
-            {locations.map((loc) => {
-              const isHQ = loc.slug === 'heerlen';
-              return (
-                <a
-                  href={`/locaties/${loc.slug}`}
-                  data-map-pin={loc.slug}
-                  class:list={['wg-local-pin', { 'wg-local-pin--hq': isHQ }]}
-                  style={mapPosition(loc)}
-                  aria-label={`${loc.name}, aanrijtijd ${arrivalBySlug[loc.slug]}`}
-                >
-                  {isHQ && <span class="wg-local-halo"></span>}
-                  <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
-                  <span class="wg-local-tag">
-                    <strong>{loc.name}</strong>
-                    <small>{arrivalBySlug[loc.slug]}</small>
-                  </span>
-                </a>
-              );
-            })}
+            {locations.map((loc) => (
+              <a
+                href={`/locaties/${loc.slug}`}
+                data-map-pin={loc.slug}
+                class="wg-local-pin"
+                style={mapPosition(loc.lat, loc.lng)}
+                aria-label={`${loc.name}, aanrijtijd ${arrivalBySlug[loc.slug]}`}
+              >
+                <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
+                <span class="wg-local-tag">
+                  <strong>{loc.name.replace('Zaanstad - ', '')}</strong>
+                  <small>{arrivalBySlug[loc.slug]}</small>
+                </span>
+              </a>
+            ))}
+
+            {/* Hoofdvestiging Zaandam */}
+            <a
+              href="/"
+              data-map-pin="zaandam-hq"
+              class="wg-local-pin wg-local-pin--hq"
+              style={mapPosition(hq.lat, hq.lng)}
+              aria-label={`${company.city} — hoofdvestiging ${company.name}`}
+            >
+              <span class="wg-local-halo"></span>
+              <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
+              <span class="wg-local-tag">
+                <strong>{company.city}</strong>
+                <small>Hoofdvestiging</small>
+              </span>
+            </a>
 
             <div class="wg-local-legend">
               <span class="wg-local-legend-dot"></span>
-              <span>Eigen monteurs in de regio</span>
+              <span>Lesauto's in de hele Zaanstreek</span>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-7">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
+            <a href="/" data-loc-slug="zaandam-hq" class="group flex items-center gap-2.5 p-3.5 bg-brand-tint/60 rounded-xl border border-brand-primary/20 hover:border-brand-primary hover:bg-brand-tint hover:shadow-md hover:-translate-y-0.5 text-sm font-bold text-text-dark transition-all duration-200 no-underline">
+              <span class="w-8 h-8 rounded-lg bg-brand-primary text-white flex items-center justify-center shrink-0 transition-colors">
+                <Icon name="mapPin" class="w-4 h-4" />
+              </span>
+              <span class="truncate group-hover:text-brand-primary transition-colors">{company.city} (hoofdvestiging)</span>
+            </a>
             {locations.map((loc) => (
               <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] rounded-xl border border-gray-100 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
                 <span class="w-8 h-8 rounded-lg bg-white group-hover:bg-brand-primary text-brand-primary group-hover:text-white shadow-2xs flex items-center justify-center shrink-0 transition-colors">
                   <Icon name="mapPin" class="w-4 h-4" />
                 </span>
-                <span class="truncate group-hover:text-brand-primary transition-colors">{loc.name}</span>
+                <span class="truncate group-hover:text-brand-primary transition-colors">{loc.name.replace('Zaanstad - ', '')}</span>
               </a>
             ))}
           </div>
@@ -300,10 +315,10 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-primary/20 text-brand-primary border border-brand-primary/30">
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Ons werk
+          Rijlessen in beeld
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Recent uitgevoerde <span class="text-brand-primary">projecten</span></h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Een blik op het vakwerk van onze monteurs: strak afgewerkt, duurzaam en met oog voor detail.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Zo ziet een les er <span class="text-brand-primary">uit</span></h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Rustige oefenroutes, een moderne lesauto en duidelijke uitleg: zo haal je stap voor stap je rijbewijs B.</p>
       </div>
       <div class="relative overflow-hidden rounded-2xl" id="gallery-slider">
         <div class="flex gap-4 transition-transform duration-500 ease-in-out" id="gallery-track">
@@ -330,10 +345,10 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Tips & advies
+          Tips &amp; advies
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Handige tips van onze <span class="text-brand-primary">vakmensen</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies om problemen te voorkomen — geschreven door de monteurs die er elke dag mee werken.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Handige tips van je <span class="text-brand-primary">rijschool</span></h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies om voorbereid te starten — geschreven door de instructeur die er elke dag mee werkt.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-8" id="home-blog-grid">
         {[
@@ -356,6 +371,39 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           Alle artikelen bekijken
           <Icon name="arrowRight" class="w-4 h-4" />
         </a>
+      </div>
+    </div>
+  </section>
+
+  {/* PAKKETTEN TEASER */}
+  <section class="py-24 lg:py-28 bg-[#f8fafc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-brand-dark rounded-3xl shadow-2xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+        <div class="relative z-10 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-primary/20 text-brand-primary border border-brand-primary/30">
+              <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+              Pakketten &amp; tarieven
+            </span>
+            <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Heldere pakketten, <span class="text-brand-primary">één vaste prijs</span></h2>
+            <p class="text-gray-400 text-lg leading-relaxed mb-8">
+              Kies het pakket dat bij je past: elke variant start met een gratis proefles t.w.v. € 60, bevat het praktijkexamen en kan in termijnen betaald worden. Zo weet je vooraf precies waar je aan toe bent.
+            </p>
+            <a href="/pakketten" class="inline-flex items-center gap-2 font-bold px-8 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primary-dark text-white transition-all no-underline shadow-lg hover:shadow-xl">
+              Bekijk alle pakketten en tarieven
+              <Icon name="arrowRight" class="w-4 h-4" />
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-3.5">
+            {packages.slice(0, 4).map((pkg) => (
+              <a href="/pakketten" class="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-primary/50 rounded-2xl p-5 no-underline transition-all duration-200 hover:-translate-y-0.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-primary mb-1.5">{pkg.lessons}</p>
+                <p class="font-extrabold text-xl text-white mb-0.5 group-hover:text-brand-primary transition-colors">Pakket {pkg.name}</p>
+                <p class="text-sm text-gray-400">Vanaf € {pkg.price}</p>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -430,7 +478,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
     });
   })();
 
-  // Diensten filter-pills — aria-pressed state only, all 24 links stay in the DOM
+  // Diensten filter-pills — aria-pressed state only, all links stay in the DOM
   (function () {
     const section = document.getElementById('alle-diensten');
     if (!section) return;

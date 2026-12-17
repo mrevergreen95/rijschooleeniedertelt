@@ -4,9 +4,9 @@ import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
-const title = `Review | ${company.name}`;
-const description = `Hoe heeft u onze service ervaren? Geef uw beoordeling aan ${company.name} — wij waarderen uw feedback enorm.`;
-const keywords = `review loodgieter Heerlen, beoordeling ${company.name}, klantbeoordeling loodgieter Parkstad`;
+const title = `Review | ${company.name} — Rijschool Zaandam`;
+const description = `Hoe was je ervaring met ${company.name}? Deel je beoordeling van de rijlessen in Zaandam — ik waardeer je feedback enorm.`;
+const keywords = `review rijschool zaandam, beoordeling ${company.name}, rijlessen ervaringen zaanstreek`;
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Review', href: '/review' },
@@ -17,12 +17,12 @@ const breadcrumbs = [
   <section class="min-h-screen flex items-center justify-center py-20 px-4 bg-[#f8fafc]">
     <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 sm:p-10 text-center max-w-lg w-full mx-auto">
       <span class="bg-white rounded-xl p-3 border border-slate-200 inline-block mb-6">
-        <span class="font-extrabold text-brand-dark text-xl whitespace-nowrap">ABC <span class="text-brand-primary">Loodgieter</span></span>
+        <span class="font-extrabold text-brand-dark text-xl whitespace-nowrap">Een Ieder <span class="text-brand-primary">Telt</span></span>
       </span>
 
       <div id="review-start">
-        <h1 class="font-extrabold text-2xl text-text-dark mb-2">Hoe heeft u onze service ervaren?</h1>
-        <p class="text-sm text-gray-500 mb-6">Uw eerlijke mening helpt ons om nog beter te worden.</p>
+        <h1 class="font-extrabold text-2xl text-text-dark mb-2">Hoe was jouw ervaring bij de rijschool?</h1>
+        <p class="text-sm text-gray-500 mb-6">Jouw eerlijke mening helpt mij om nog beter te worden.</p>
         <div class="flex justify-center gap-3 my-6" id="review-stars">
           {[1, 2, 3, 4, 5].map((n) => (
             <button type="button" data-star={n} class="review-star text-4xl text-gray-300 hover:text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label={`${n} sterren`} data-value={n}>
@@ -30,13 +30,13 @@ const breadcrumbs = [
             </button>
           ))}
         </div>
-        <p class="text-xs text-gray-400">Klik op een ster om uw beoordeling te geven</p>
+        <p class="text-xs text-gray-400">Klik op een ster om je beoordeling te geven</p>
       </div>
 
       <div id="review-feedback" class="hidden">
-        <h2 class="font-extrabold text-xl text-text-dark mb-2">Bedankt voor uw eerlijke feedback</h2>
-        <p class="text-sm text-gray-500 mb-5">Wilt u ons vertellen wat we beter kunnen doen? Uw reactie blijft vertrouwelijk.</p>
-        <textarea id="review-message" rows="4" class="lf-input" style="padding-top: 0.875rem;" placeholder="Uw feedback (optioneel)"></textarea>
+        <h2 class="font-extrabold text-xl text-text-dark mb-2">Bedankt voor je eerlijke feedback</h2>
+        <p class="text-sm text-gray-500 mb-5">Wil je me vertellen wat er beter kan? Je reactie blijft vertrouwelijk.</p>
+        <textarea id="review-message" rows="4" class="lf-input" style="padding-top: 0.875rem;" placeholder="Jouw feedback (optioneel)"></textarea>
         <input id="review-contact" type="text" class="lf-input mt-2.5" style="padding-top: 0.875rem;" placeholder="Naam of e-mail (optioneel)" />
         <button type="button" id="review-submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 transition-all">
           Versturen
@@ -49,7 +49,7 @@ const breadcrumbs = [
           <Icon name="check" class="w-8 h-8" />
         </div>
         <h2 class="font-extrabold text-xl text-text-dark mb-2">Hartstikke bedankt!</h2>
-        <p class="text-sm text-gray-500">Wij waarderen uw feedback enorm en gaan er direct mee aan de slag.</p>
+        <p class="text-sm text-gray-500">Ik waardeer je feedback enorm en ga er direct mee aan de slag.</p>
       </div>
     </div>
   </section>
@@ -125,7 +125,7 @@ const breadcrumbs = [
         feedback.classList.add('hidden');
         thanks.classList.remove('hidden');
       } catch {
-        errEl.textContent = 'Versturen mislukt. Probeert u het later nog eens.';
+        errEl.textContent = 'Versturen mislukt. Probeer het later nog eens.';
         errEl.classList.remove('hidden');
       }
     });

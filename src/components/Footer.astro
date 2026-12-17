@@ -11,10 +11,10 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-3">
         <span class="bg-white rounded-xl inline-block" style="padding: 8px 12px;">
-          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">ABC <span class="text-brand-primary">Loodgieter</span></span>
+          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">Een Ieder <span class="text-brand-primary">Telt</span></span>
         </span>
         <p class="text-sm text-gray-400 leading-relaxed mt-4">
-          Uw loodgieter in {company.city} en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-onderhoud en complete badkamerinstallaties. Vakwerk met garantie.
+          Persoonlijke rijlessen in {company.city} en omstreken. Geduldige begeleiding voor beginners, jongeren en leerlingen met faalangst, ADHD of autisme. Jij leert in jouw tempo.
         </p>
         <div class="mt-5 space-y-2.5 text-sm">
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors font-semibold">
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
           </a>
           <p class="flex items-start gap-2.5 text-gray-300">
             <Icon name="mapPin" class="w-4 h-4 text-brand-primary mt-0.5 shrink-0" />
-            <span>{company.address}<br />{company.postalCode} {company.city}</span>
+            <span>{company.address}<br />Zaanstreek, {company.region}</span>
           </p>
         </div>
       </div>
@@ -56,8 +56,9 @@ const year = new Date().getFullYear();
       <div class="lg:col-span-3">
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-4 text-white">Werkgebied</h3>
         <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+          <a href="/" class="text-sm font-bold text-white hover:text-brand-primary transition-colors">{company.city}</a>
           {locations.map((l) => (
-            <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{l.name}</a>
+            <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{l.name.replace('Zaanstad - ', '')}</a>
           ))}
         </div>
       </div>
@@ -67,13 +68,14 @@ const year = new Date().getFullYear();
         <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 mb-4">
           <p class="flex items-center gap-2 text-sm font-bold text-white">
             <Icon name="clock" class="w-4 h-4 text-brand-primary" />
-            24/7 bereikbaar
+            Flexibel te plannen
           </p>
-          <p class="text-xs text-gray-400 mt-1 leading-snug">Ook 's nachts, weekends en feestdagen — spoed doorgaans binnen een uur ter plaatse.</p>
+          <p class="text-xs text-gray-400 mt-1 leading-snug">Lessen op afspraak, ook in de avonduren en op zaterdag — dagelijks bereikbaar voor vragen.</p>
         </div>
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Pagina's</h3>
         <ul class="space-y-2">
-          <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Over Ons</a></li>
+          <li><a href="/pakketten" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Pakketten &amp; Tarieven</a></li>
+          <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Over Mij</a></li>
           <li><a href="/contact" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Contact</a></li>
           <li><a href="/blog" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Blog</a></li>
           <li><a href="/review" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Review</a></li>

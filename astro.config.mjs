@@ -19,9 +19,27 @@ const addLazyLoading = () => {
   };
 };
 
+const redirects = {
+  '/diensten': '/#alle-diensten',
+  '/diensten/': '/#alle-diensten',
+  '/over-mij': '/over-ons',
+  '/over-mij/': '/over-ons',
+  '/ontstaan-van-het-idee-voor-de-rijschool': '/over-ons',
+  '/ontstaan-van-het-idee-voor-de-rijschool/': '/over-ons',
+  '/toekomst': '/over-ons',
+  '/toekomst/': '/over-ons',
+  '/schakel-rijlessen': '/diensten/autorijles-schakelauto',
+  '/schakel-rijlessen/': '/diensten/autorijles-schakelauto',
+  '/praktijkexamen': '/diensten/cbr-praktijkexamen',
+  '/praktijkexamen/': '/diensten/cbr-praktijkexamen',
+  '/theoriecursus': '/blog',
+  '/theoriecursus/': '/blog',
+};
+
 export default defineConfig({
-  site: 'https://abcloodgieter.nl',
+  site: 'https://rijschooleeniedertelt.nl',
   output: 'static',
+  redirects,
   vite: {
     plugins: [tailwindcss()],
     resolve: {

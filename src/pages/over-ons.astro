@@ -1,15 +1,15 @@
 ---
-import { company, specializations } from '@/lib/data';
+import { company, specializations, packages } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
-const title = `Over Ons | ${company.name} — Loodgietersbedrijf Heerlen`;
-const description = `Leer ${company.name} kennen: uw loodgietersbedrijf in Heerlen met vakmanschap, 24/7 spoedservice en garantie op al het werk. Ontdek ons verhaal en onze werkwijze.`;
-const keywords = `over loodgieter Heerlen, loodgietersbedrijf Heerlen, ABC Loodgieter, vakmanschap loodgieter Parkstad`;
+const title = `Over Mij | ${company.name} — Rijschool Zaandam`;
+const description = `Leer de rijschool achter Rijschool Een Ieder Telt kennen: persoonlijke rijlessen in Zaandam, geduldige begeleiding en specialist in faalangst, ADHD en autisme.`;
+const keywords = `over rijschool zaandam, rijschool een ieder telt, persoonlijke rijlessen zaandam, rijschool faalangst zaanstreek`;
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Over Ons', href: '/over-ons' },
+  { name: 'Over Mij', href: '/over-ons' },
 ];
 ---
 
@@ -19,23 +19,46 @@ const breadcrumbs = [
       <div class="text-center mb-12">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Over ons
+          Over mij
         </span>
-        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Vakmanschap uit <span class="text-brand-primary">{company.city}</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Uw vaste loodgieter in Heerlen en heel Parkstad — persoonlijk, betrokken en altijd bereikbaar.</p>
+        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Persoonlijk rijonderwijs uit <span class="text-brand-primary">{company.city}</span></h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Eén instructeur, één lesauto en alle tijd voor jou — dat is Rijschool Een Ieder Telt.</p>
       </div>
 
-      <div class="max-w-4xl mx-auto px-4 pb-24 prose prose-lg">
+      <div class="max-w-4xl mx-auto px-4 pb-8 prose prose-lg">
+        <h2>Over mij</h2>
         <p>
-          {company.name} is een loodgietersbedrijf uit {company.city}, geworteld in de regio Parkstad. Wat begon als een eenmanszaak met een bestelwagen en een koffer vol gereedschap, groeide uit tot een compleet installatiebedrijf dat dagelijks honderden huishoudens en bedrijven in Limburg helpt — zonder het persoonlijke karakter te verliezen.
+          Ik ben de instructeur achter Rijschool Een Ieder Telt. Rijden is voor mij nooit alleen een rijtje oefeningen geweest: het is zelfstandigheid, vrijheid en vertrouwen. Dat merk ik elke les opnieuw, vooral bij leerlingen die dachten dat autorijden niets voor hen was. Ik geef les met geduld, rust en een duidelijk plan, zodat jij altijd weet waar je staat en wat de volgende stap is.
         </p>
         <p>
-          Onze missie is eenvoudig: <strong>degelijk loodgieterswerk waar u op kunt rekenen, zonder gedoe.</strong> Geen wachttijden van weken, geen vage beloftes en geen verrassingen op de rekening. Wat wij beloven, houden wij — en wat wij plaatsen, dat doen wij goed.
+          Ik geef les in een moderne schakelauto en bereid je voor op het CBR-praktijkexamen in de regio. Daarbij kijk ik niet naar een standaard opleiding, maar naar wat jij nodig hebt: meer herhaling, meer uitleg, meer zelfvertrouwen of juist een strakke planning richting een snel examen.
         </p>
 
-        <h2>Onze specialisaties</h2>
+        <h2>Ontstaan van het idee voor de rijschool</h2>
         <p>
-          Wij zijn een breed installatiebedrijf met zes kernspecialisaties: lekkages opsporen en verhelpen (met 24/7 spoedservice), verstoppingen en rioolontstopping, cv-ketelinstallatie en -onderhoud, water- en gasleidingen, sanitair- en badkamerinstallaties, en vloerverwarming met radiatoren. Elke specialisatie wordt uitgevoerd door monteurs die daar dagelijks in doorleren.
+          Rijschool Een Ieder Telt is niet zomaar een naam. Het idee ontstond uit de overtuiging dat elke leerling telt — ongeacht leeftijd, spanning, leerstijl of het aantal lessen dat je nodig hebt. Veel leerlingen voelen zich in grote rijschoolorganisaties een nummer: wisselende instructeurs, wisselende lesauto's en een op-voor-uit plan dat niet past.
+        </p>
+        <p>
+          Ik wilde het anders: één vaste instructeur die jouw proces van begin tot eind begeleidt, die ziet waar je vastloopt en de les daarop aanpast. Zo is de rijschool ontstaan, en zo geef ik nog steeds les — persoonlijk, betrokken en met aandacht voor leerlingen die extra begeleiding nodig hebben, zoals bij faalangst, ADHD of autisme.
+        </p>
+
+        <h2>De toekomst</h2>
+        <p>
+          Ik blijf mijzelf door ontwikkelen. Door bijscholing en cursussen verbreed ik mijn kennis, vooral op het gebied van lesgeven aan leerlingen met spanning, faalangst, ADHD of autisme. Ook wil ik mijn lesaanbod verder uitbreiden, zodat ik nog meer leerlingen goed kan helpen: van 2toDrive-leerlingen die al op jonge leeftijd willen starten tot senioren en rijbewijsbezitters die veilig en zelfverzekerd de weg op willen.
+        </p>
+
+        <h2>Waarom kiezen voor mij?</h2>
+        <ul>
+          <li><strong>Één vaste instructeur</strong> — van je eerste les tot je examen, ik begeleid je hele opleiding.</li>
+          <li><strong>Geduld en rust</strong> — ik neem de tijd en pas het tempo aan aan wat jij nodig hebt.</li>
+          <li><strong>Specialist in extra begeleiding</strong> — ervaring met lesgeven bij faalangst, ADHD en autisme.</li>
+          <li><strong>Heldere pakketten</strong> — van {packages[0].lessons} tot {packages[packages.length - 1].lessons}, met gratis proefles en praktijkexamen.</li>
+          <li><strong>Flexibel te plannen</strong> — lessen op afspraak, ook in de avonduren en op zaterdag.</li>
+        </ul>
+
+        <h2>Mijn specialisaties</h2>
+        <p>
+          Deze vier vakgebieden geef ik dagelijks les in:
         </p>
         <ul>
           {specializations.map((s) => (
@@ -43,17 +66,8 @@ const breadcrumbs = [
           ))}
         </ul>
 
-        <h2>Waarom klanten ons kiezen</h2>
         <p>
-          Onze klanten geven aan vooral waarde te hechten aan drie dingen: <strong>snelheid</strong> (bij spoed staan wij in {company.city} doorgaans binnen een uur aan de deur), <strong>vakmanschap</strong> (gecertificeerde eigen monteurs, geen onderaannemers) en <strong>duidelijkheid</strong> (een heldere maatwerkofferte vooraf, met garantie op materiaal en montage achteraf).
-        </p>
-
-        <h2>Geworteld in Parkstad</h2>
-        <p>
-          Wij wonen en werken hier zelf. Vanuit {company.city} bedienen wij de hele regio: Kerkrade, Brunssum, Landgraaf, Hoensbroek, Sittard, Vaals, Simpelveld, Voerendaal, Nuth, Gulpen en alle kernen daartussen. Die lokale kennis maakt het verschil — wij kennen de woningbouw, de installaties en de mensen.
-        </p>
-        <p>
-          Twijfelt u of wij uw klus kunnen doen? Bel ons gerust op {company.phone} of mail naar {company.email}. Wij denken graag met u mee.
+          Benieuwd of we matchen? Boek een gratis proefles of bel me op {company.phone}. Ik denk graag met je mee.
         </p>
       </div>
 

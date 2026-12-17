@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'ABC Loodgieter in Heerlen: 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers in heel Parkstad. Vakwerk met garantie.',
+  description = 'Rijschool Een Ieder Telt in Zaandam: persoonlijke rijlessen voor beginners, jongeren en leerlingen met faalangst, ADHD of autisme. Boek nu je proefles.',
   keywords = company.defaultKeywords,
   ogImage = '/og-image.webp',
   preloadImage,
@@ -47,7 +47,7 @@ const schemaGraph: Record<string, unknown>[] = [
     name: company.name,
     image: fullOgImage,
     url: company.domain,
-    telephone: '+31612342596',
+    telephone: '+31648336352',
     email: company.email,
     priceRange: '$$',
     address: {
@@ -65,8 +65,8 @@ const schemaGraph: Record<string, unknown>[] = [
       .map((h) => ({
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: dayMap[h.day] || h.day,
-        opens: '00:00',
-        closes: '23:59',
+        opens: '09:00',
+        closes: '20:00',
       })),
     sameAs: company.reviewUrl ? [company.reviewUrl] : [],
   },

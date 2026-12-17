@@ -8,8 +8,8 @@ import '@/styles/globals.css';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={company.name}>
-        <span class="w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg shadow-sm">AB</span>
-        <span class="font-extrabold text-xl text-text-dark tracking-tight">ABC <span class="text-brand-primary">Loodgieter</span></span>
+        <span class="w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg shadow-sm">EI</span>
+        <span class="font-extrabold text-xl text-text-dark tracking-tight">Een Ieder <span class="text-brand-primary">Telt</span></span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Hoofdnavigatie">
@@ -54,10 +54,14 @@ import '@/styles/globals.css';
           </button>
           <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: 320px;">
             <div class="bg-white border border-gray-100 rounded-2xl shadow-xl p-3 grid grid-cols-2 gap-1">
+              <a href="/" class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold text-brand-primary bg-brand-tint/50 hover:bg-brand-tint transition-colors">
+                <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
+                {company.city} (hoofdvestiging)
+              </a>
               {locations.map((l) => (
                 <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-tint hover:text-brand-primary transition-colors">
                   <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
-                  {l.name}
+                  {l.name.replace('Zaanstad - ', '')}
                 </a>
               ))}
             </div>
@@ -127,10 +131,14 @@ import '@/styles/globals.css';
         </button>
         <div class="hidden pl-3 pb-2" data-acc-panel>
           <div class="grid grid-cols-2 gap-1">
+            <a href="/" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold text-brand-primary bg-brand-tint/50 transition-colors">
+              <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
+              {company.city} (hoofdvestiging)
+            </a>
             {locations.map((l) => (
               <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
                 <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
-                {l.name}
+                {l.name.replace('Zaanstad - ', '')}
               </a>
             ))}
           </div>

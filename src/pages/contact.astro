@@ -4,9 +4,9 @@ import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
-const title = `Contact | ${company.name} — Loodgieter Heerlen`;
-const description = `Neem contact op met ${company.name} in Heerlen. Bel ${company.phone}, mail ons of vraag direct een offerte aan. 24/7 bereikbaar voor spoed in heel Parkstad.`;
-const keywords = `contact loodgieter Heerlen, loodgieter bellen Heerlen, offerte loodgieter Parkstad, spoed loodgieter telefoonnummer`;
+const title = `Contact | ${company.name} — Rijschool Zaandam`;
+const description = `Neem contact op met ${company.name} in Zaandam. Bel ${company.phone}, mail me of vraag direct je proefles aan. Flexibel te plannen in heel de Zaanstreek.`;
+const keywords = `contact rijschool zaandam, rijschool bellen zaandam, proefles aanvragen zaandam, rijschool telefoonnummer zaanstreek`;
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -22,8 +22,8 @@ const breadcrumbs = [
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Contact
         </span>
-        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Wij zijn er voor u, <span class="text-brand-primary">24/7</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Vragen, advies of direct een afspraak plannen? Bel, mail of stuur een bericht — wij reageren zo snel mogelijk.</p>
+        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Ik sta voor je <span class="text-brand-primary">klaar</span></h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Vragen, advies of direct een proefles plannen? Bel, mail of stuur een bericht — ik reageer zo snel mogelijk.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto pb-24">
@@ -31,7 +31,7 @@ const breadcrumbs = [
           <div class="bg-[#f8fafc] border border-gray-100 rounded-2xl p-6">
             <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center mb-4"><Icon name="phone" class="w-6 h-6" /></span>
             <h2 class="font-extrabold text-lg text-text-dark mb-1">Telefoon</h2>
-            <p class="text-sm text-gray-500 mb-3">Voor spoed en direct contact — dag en nacht bereikbaar.</p>
+            <p class="text-sm text-gray-500 mb-3">Voor vragen en direct contact — op werkdagen snel bereikbaar.</p>
             <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors">
               <Icon name="phone" class="w-4 h-4" />
               {company.phone}
@@ -41,7 +41,7 @@ const breadcrumbs = [
           <div class="bg-[#f8fafc] border border-gray-100 rounded-2xl p-6">
             <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center mb-4"><Icon name="mail" class="w-6 h-6" /></span>
             <h2 class="font-extrabold text-lg text-text-dark mb-1">E-mail</h2>
-            <p class="text-sm text-gray-500 mb-3">Voor vragen, offertes en niet-spoedzaken.</p>
+            <p class="text-sm text-gray-500 mb-3">Voor vragen, pakketten en niet-spoedzaken.</p>
             <a href={`mailto:${company.email}`} class="inline-flex items-center gap-2 bg-white border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-all">
               <Icon name="mail" class="w-4 h-4" />
               {company.email}
@@ -50,13 +50,14 @@ const breadcrumbs = [
 
           <div class="bg-[#f8fafc] border border-gray-100 rounded-2xl p-6">
             <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center mb-4"><Icon name="mapPin" class="w-6 h-6" /></span>
-            <h2 class="font-extrabold text-lg text-text-dark mb-1">Adres</h2>
-            <p class="text-sm text-gray-500">{company.address}<br />{company.postalCode} {company.city}</p>
+            <h2 class="font-extrabold text-lg text-text-dark mb-1">Lesgebied</h2>
+            <p class="text-sm text-gray-500">{company.address}<br />Zaanstreek, {company.region}</p>
           </div>
 
           <div class="bg-[#f8fafc] border border-gray-100 rounded-2xl p-6">
             <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center mb-4"><Icon name="clock" class="w-6 h-6" /></span>
-            <h2 class="font-extrabold text-lg text-text-dark mb-1">Openingstijden</h2>
+            <h2 class="font-extrabold text-lg text-text-dark mb-1">Bereikbaarheid</h2>
+            <p class="text-sm text-gray-500 mb-3">Lessen op afspraak — flexibel gepland, ook in de avonduren en op zaterdag.</p>
             <table class="text-sm w-full">
               <tbody>
                 {company.openingHours.map((h) => (
@@ -72,8 +73,8 @@ const breadcrumbs = [
 
         <div>
           <div class="bg-white rounded-2xl border border-gray-100 shadow-xl p-6 sm:p-8" id="contact-form-card">
-            <h2 class="font-extrabold text-xl text-text-dark mb-1">Stuur ons een bericht</h2>
-            <p class="text-sm text-gray-500 mb-6">Wij nemen zo snel mogelijk contact met u op.</p>
+            <h2 class="font-extrabold text-xl text-text-dark mb-1">Stuur een bericht</h2>
+            <p class="text-sm text-gray-500 mb-6">Ik neem zo snel mogelijk contact met je op.</p>
             <form id="contact-form">
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="lf-field">
@@ -95,7 +96,7 @@ const breadcrumbs = [
               </div>
               <div class="mt-2.5 lf-field">
                 <textarea placeholder=" " class="lf-input" name="omschrijving" rows="4" required></textarea>
-                <label class="lf-label">Uw bericht</label>
+                <label class="lf-label">Jouw bericht</label>
               </div>
 
               <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1">
@@ -119,8 +120,8 @@ const breadcrumbs = [
               <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4">
                 <Icon name="check" class="w-8 h-8" />
               </div>
-              <h3 class="font-extrabold text-xl text-text-dark">Bedankt voor uw bericht!</h3>
-              <p class="text-sm text-gray-500 mt-2 mb-6">Wij nemen zo snel mogelijk contact met u op.</p>
+              <h3 class="font-extrabold text-xl text-text-dark">Bedankt voor je bericht!</h3>
+              <p class="text-sm text-gray-500 mt-2 mb-6">Ik neem zo snel mogelijk contact met je op.</p>
               <button type="button" id="contact-whatsapp-confirm" data-wa-direct="true" class="w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl py-3.5 px-4 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mb-3">
                 <Icon name="whatsapp" class="w-5 h-5" />
                 Bevestig via WhatsApp
@@ -208,7 +209,7 @@ const breadcrumbs = [
         success.classList.remove('hidden');
       } catch {
         if (errorEl) {
-          errorEl.textContent = 'Verzenden mislukt door een netwerkfout. Probeer het later opnieuw of bel/mail ons direct.';
+          errorEl.textContent = 'Verzenden mislukt door een netwerkfout. Probeer het later opnieuw of bel of mail mij direct.';
           errorEl.classList.remove('hidden');
         }
       } finally {
@@ -221,7 +222,7 @@ const breadcrumbs = [
       const p = lastPayload;
       const lines = [
         `Hallo ${companyData.name}, ik heb zojuist een bericht gestuurd via de website:`,
-        '*Klantgegevens:*',
+        '*Contactgegevens:*',
         `Naam: ${p.naam}`,
         `Telefoon: ${p.telefoon}`,
         `E-mail: ${p.email}`,
