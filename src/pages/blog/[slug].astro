@@ -50,9 +50,7 @@ const relatedServices = services.slice(0, 3);
 
   <article class="py-14 lg:py-16">
     <div class="max-w-3xl mx-auto px-4">
-      <div class="rounded-2xl aspect-video max-h-[420px] w-full object-cover shadow-md overflow-hidden bg-gray-100 mb-10">
-        <img src={heroImage} alt={post.data.title} width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/hero-bg.webp';" />
-      </div>
+      
 
       <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-4 bg-brand-tint text-brand-primary-dark">{post.data.category}</span>
       <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark leading-tight">{post.data.title}</h1>
