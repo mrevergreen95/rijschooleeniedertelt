@@ -22,7 +22,7 @@ Een deel van mijn leerlingen stapt met knopen in de maag in de lesauto. Dat is h
 
 ## Het CBR-faalangstexamen
 
-Voor leerlingen met een vastgestelde angst- of spanningsklachten bestaat het faalangstexamen van het CBR. Het verloopt als een normaal praktijkexamen, maar de examinator is extra getraind om rekening te houden met spanning: meer tijd, rustiger tempo en meer begeleiding bij het starten. Het examen duurt 80 minuten en kost € 252,-. Samen bepalen we of dit de juiste route voor je is; ik begeleid je ook bij de aanmelding.
+Voor leerlingen met een vastgestelde angst- of spanningsklachten bestaat het faalangstexamen van het CBR. Het verloopt als een normaal praktijkexamen, maar de examinator is extra getraind om rekening te houden met spanning: meer tijd, rustiger tempo en meer begeleiding bij het starten. Het examen duurt 80 minuten en kost € 280,-. Samen bepalen we of dit de juiste route voor je is; ik begeleid je ook bij de aanmelding.
 
 ## Praktische tips om zelf alvast mee te beginnen
 

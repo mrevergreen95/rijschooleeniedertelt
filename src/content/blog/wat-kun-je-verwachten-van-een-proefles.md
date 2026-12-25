@@ -19,7 +19,7 @@ Een proefles is een echte rijles, geen verkoopgesprek. Meestal verloopt hij zo:
 
 ## Waarom is de proefles vaak gratis?
 
-Bij een pakket krijg je de proefles (t.w.v. € 60) gratis. Dat is bewust: jij wilt weten of het klikt, ik wil laten zien hoe ik lesgeef. Zo beginnen we de opleiding allebei met een goed gevoel. Losse proeflessen zijn ook mogelijk, mocht je nog twijfelen over een pakket.
+Bij een pakket krijg je de proefles (t.w.v. € 65) gratis. Dat is bewust: jij wilt weten of het klikt, ik wil laten zien hoe ik lesgeef. Zo beginnen we de opleiding allebei met een goed gevoel. Losse proeflessen zijn ook mogelijk, mocht je nog twijfelen over een pakket.
 
 ## Waar let je op tijdens een proefles?
 

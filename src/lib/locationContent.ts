@@ -12,7 +12,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
   purmerend: {
     metaTitle: 'Rijschool Purmerend - Autorijlessen | Een Ieder Telt',
     metaDescription:
-      'Rijlessen in Purmerend bij Rijschool Een Ieder Telt. Persoonlijke begeleiding, geduldige instructeur en lessen op jouw tempo. Boek vandaag je proefles voor 60 euro.',
+      'Rijlessen in Purmerend bij Rijschool Een Ieder Telt. Persoonlijke begeleiding, geduldige instructeur en lessen op jouw tempo. Boek vandaag je proefles voor 65 euro.',
     keywords:
       'rijschool Purmerend, rijlessen Purmerend, autorijbewijs B Purmerend, proefles Purmerend, rijinstructeur Purmerend, 2toDrive Purmerend',
     subheading:
@@ -79,7 +79,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
       {
         question: 'Kan ik in Purmerend ook een proefles doen?',
         answer:
-          'Zeker. De proefles van 60 minuten kost 60 euro en krijg je bij het afnemen van een pakket volledig in lestijd terugvergoed. We rijden dan een rustige route bij jou in de buurt.',
+          'Zeker. De proefles van 60 minuten kost 65 euro en krijg je bij het afnemen van een pakket volledig in lestijd terugvergoed. We rijden dan een rustige route bij jou in de buurt.',
       },
     ],
   },
@@ -235,7 +235,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
   wormerveer: {
     metaTitle: 'Rijschool Wormerveer - Autorijlessen | Een Ieder Telt',
     metaDescription:
-      'Rijlessen in Wormerveer bij Rijschool Een Ieder Telt. Persoonlijke aandacht, rustige oefenroutes en een helder lesplan. Boek nu je proefles voor 60 euro.',
+      'Rijlessen in Wormerveer bij Rijschool Een Ieder Telt. Persoonlijke aandacht, rustige oefenroutes en een helder lesplan. Boek nu je proefles voor 65 euro.',
     keywords:
       'rijschool Wormerveer, rijlessen Wormerveer, autorijbewijs Wormerveer, proefles Wormerveer, 2toDrive Zaanstreek, rijinstructeur Wormerveer',
     subheading:
@@ -434,7 +434,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
       {
         question: 'Kan ik in Koog aan de Zaan een proefles doen?',
         answer:
-          'Ja, de proefles van 60 minuten kost 60 euro en wordt bij een pakket volledig in lestijd terugvergoed. We rijden een rustige route bij jou in het dorp.',
+          'Ja, de proefles van 60 minuten kost 65 euro en wordt bij een pakket volledig in lestijd terugvergoed. We rijden een rustige route bij jou in het dorp.',
       },
       {
         question: 'Hoe snel kan ik starten met lessen?',
@@ -531,7 +531,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
   oostzaan: {
     metaTitle: 'Rijschool Oostzaan - Rijlessen | Een Ieder Telt',
     metaDescription:
-      'Rijlessen in Oostzaan bij Rijschool Een Ieder Telt. Persoonlijke begeleiding, rustige oefenroutes en een helder plan. Boek nu je proefles voor 60 euro.',
+      'Rijlessen in Oostzaan bij Rijschool Een Ieder Telt. Persoonlijke begeleiding, rustige oefenroutes en een helder plan. Boek nu je proefles voor 65 euro.',
     keywords:
       'rijschool Oostzaan, rijlessen Oostzaan, autorijles Oostzaan, rijbewijs Oostzaan, proefles Oostzaan, rijinstructeur Zaanstreek',
     subheading:
@@ -679,7 +679,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
   krommenie: {
     metaTitle: 'Rijschool Krommenie - Rijlessen | Een Ieder Telt',
     metaDescription:
-      'Rijlessen in Krommenie bij Rijschool Een Ieder Telt. Persoonlijke instructie, rustige dorpsroutes en alle examenonderdelen. Boek je proefles voor 60 euro.',
+      'Rijlessen in Krommenie bij Rijschool Een Ieder Telt. Persoonlijke instructie, rustige dorpsroutes en alle examenonderdelen. Boek je proefles voor 65 euro.',
     keywords:
       'rijschool Krommenie, rijlessen Krommenie, autorijles Krommenie, rijbewijs Krommenie, proefles Krommenie, 2toDrive Krommenie',
     subheading:
@@ -804,7 +804,7 @@ export const locationContent: Record<string, LocationSEOContent> = {
       {
         question: 'Kan ik in Westzaan een proefles doen?',
         answer:
-          'Ja, de proefles kost 60 euro en krijg je bij het afnemen van een pakket volledig terugvergoed in je lestijd. We rijden een rustige route bij jou in het dorp.',
+          'Ja, de proefles kost 65 euro en krijg je bij het afnemen van een pakket volledig terugvergoed in je lestijd. We rijden een rustige route bij jou in het dorp.',
       },
       {
         question: 'Hoeveel lessen heb ik nodig als ik al wat ervaring heb?',

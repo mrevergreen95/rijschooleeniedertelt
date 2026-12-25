@@ -14,7 +14,7 @@ Tijdens een gewone les zit ik naast je en onderbreek ik soms om aan te wijzen of
 
 ## Wat kost een tussentijdse toets?
 
-De tussentijdse toets B kost € 193,50 bij het CBR, exclusief de les-tijd en de lesauto. Bij mij boek je hem als los onderdeel, of je kiest een pakket waarin we hem inplannen als onderdeel van je opleiding. Gebruik hem ruim vóór je echte examen, zodat er nog tijd is om te oefenen op wat je tegenkwam.
+De tussentijdse toets B kost € 250,- inclusief lesauto en begeleiding. Bij mij boek je hem als los onderdeel, of je kiest een pakket waarin we hem inplannen als onderdeel van je opleiding. Gebruik hem ruim vóór je echte examen, zodat er nog tijd is om te oefenen op wat je tegenkwam.
 
 ## Voor wie is de TTT zinvol?
 

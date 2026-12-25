@@ -86,7 +86,7 @@ export const serviceContent: Record<string, ServiceSEOContent> = {
   'proefles-intake': {
     metaTitle: 'Proefles en Intake in Zaandam | Een Ieder Telt',
     metaDescription:
-      'Ontdek of het klik tussen ons is: neem een proefles van 60 minuten bij Rijschool Een Ieder Telt in Zaandam. Inclusief persoonlijk intakegesprek. Boek nu voor 60 euro.',
+      'Ontdek of het klik tussen ons is: neem een proefles van 60 minuten bij Rijschool Een Ieder Telt in Zaandam. Inclusief persoonlijk intakegesprek. Boek nu voor 65 euro.',
     keywords:
       'proefles rijschool Zaandam, proefles rijbewijs Zaanstreek, intakegesprek rijschool, rijles kennismaken Zaandam, proefles 60 minuten',
     subheading:
@@ -137,7 +137,7 @@ export const serviceContent: Record<string, ServiceSEOContent> = {
       {
         question: 'Wat kost een proefles?',
         answer:
-          'Een proefles van 60 minuten kost 60 euro. Neem je daarna een pakket, dan krijg je dit bedrag volledig terugvergoed in je lestijd. Je betaalt de proefles dus in feite alleen als je geen pakket afneemt.',
+          'Een proefles van 60 minuten kost 65 euro. Neem je daarna een pakket, dan krijg je dit bedrag volledig terugvergoed in je lestijd. Je betaalt de proefles dus in feite alleen als je geen pakket afneemt.',
       },
       {
         question: 'Heb ik theorie nodig voordat ik een proefles kan doen?',
@@ -352,7 +352,7 @@ export const serviceContent: Record<string, ServiceSEOContent> = {
         id: 'kosten-ttt',
         heading: 'Wat kost de tussentijdse toets?',
         paragraphs: [
-          'Een tussentijdse toets B kost bij het CBR 193,50 euro. Daarbovenop betaal je mijn lestijd en het gebruik van de lesauto. Ik help je met het plannen van de TTT en met een gerichte voorbereiding, zodat je er maximaal voordeel uit haalt.',
+          'Een tussentijdse toets B kost 250 euro. Ik help je met het plannen van de TTT en met een gerichte voorbereiding, zodat je er maximaal voordeel uit haalt.',
         ],
       },
     ],
@@ -501,7 +501,7 @@ export const serviceContent: Record<string, ServiceSEOContent> = {
         id: 'kosten-bnor',
         heading: 'Wat kost het BNOR-examen?',
         paragraphs: [
-          'Het BNOR B examen kost bij het CBR 214 euro, naast mijn lestijd en het gebruik van de lesauto. Omdat je het staatsexamen maar een beperkt aantal keren kunt doen, is een gerichte voorbereiding extra belangrijk. Ik geef vooraf een eerlijk advies over je kansen en over het aantal lessen dat nodig is om je kans van slagen te maximaliseren.',
+          'Het BNOR B examen kost 300 euro. Omdat je het staatsexamen maar een beperkt aantal keren kunt doen, is een gerichte voorbereiding extra belangrijk. Ik geef vooraf een eerlijk advies over je kansen en over het aantal lessen dat nodig is om je kans van slagen te maximaliseren.',
         ],
       },
     ],
@@ -733,7 +733,7 @@ export const serviceContent: Record<string, ServiceSEOContent> = {
       {
         question: 'Wat kost een opfrisles?',
         answer:
-          'Een opfrisles van 60 minuten kost 65 euro en een opfrisles van 90 minuten kost 97,50 euro. Je betaalt per les en zit nergens aan vast.',
+          'Een opfrisles kost 70 euro en een pakket van 5 opfrislessen kost 350 euro. Je betaalt per les of per pakket en zit nergens aan vast.',
       },
       {
         question: 'Kan ik in mijn eigen auto oefenen?',
